@@ -1,10 +1,10 @@
 # 路线图
 
-## 当前开发（2026-11-26，v0.94.0）
+## 当前开发（2026-11-28，v0.94.0）
 
 v0.93.0 [自定义组批量成员迁移](scope-v0.93.0.md)已由 PR #424 squash 合并为 `ca25239d377900f2c681006425e1b27ed96196f4`，tree／唯一 parent 与准确 CodeRabbit 无 actionable 结果均已核实；whole-owned ZIP、逐项校验、离线恢复、`git fsck --full` 及专属 worktree／分支清理完成。隔离 PostgreSQL fallback 不代表 Goose CLI、标准 Compose／Dockerfile 或 CI；产品未正式发布，见[验收](../implementation/v0.93.0-acceptance.md)。
 
-当前推进 [v0.94.0 多组补充授权](scope-v0.94.0.md)交付：主组保持唯一，补充自定义组叠加现有权限与域名授权，默认域名继续由主组确定。Task 1–4 的实现与本地验收已完成；Task 3 由 PR #431/#432/#433/#436 合并，PR #437 是准确审查与交付记录跟进，PR #435 的 UI 准确审查及集成仍待。详细代码、coverage、桌面／手机真实浏览器和合并身份边界见[验收](../implementation/v0.94.0-acceptance.md)。目标 CI、标准构建、正式发布与整版最终验收未完成。
+当前推进 [v0.94.0 多组补充授权](scope-v0.94.0.md)交付：主组保持唯一，补充自定义组叠加现有权限与域名授权，默认域名继续由主组确定。Task 1–4 的实现与本地验收已完成；Task 3 由 PR #431/#432/#433/#436 合并。PR #437 已完成准确 CodeRabbit review、正常 squash 合并及 whole-owned 可恢复归档；PR #435 的 UI 准确审查及集成仍待。详细代码、coverage、桌面／手机真实浏览器和合并身份边界见[验收](../implementation/v0.94.0-acceptance.md)。目标 CI、标准构建、正式发布与整版最终验收未完成。
 
 ## 最近完成（2026-11-25，v0.92.0）
 
@@ -639,7 +639,7 @@ v0.9.0 复用现有 `system_setting`、前端偏好和 OIDC Provider 管理，�
 
 ### 当前实施：v0.94.0 多组补充授权
 
-v0.93.0 已将既有单账号批量迁组扩展至自定义主组并合并 PR #424。v0.94.0 的补充自定义组成员关系保持唯一主组，补充组叠加非 protected 权限及显式域名授权。Task 1–4 实现及本地验证均已完成；PR #431/#432/#433/#436 已正常合并，PR #435 的 UI 代码仍待准确 CodeRabbit review 与正常集成，PR #437 正在收口对应交付记录。目标 CI、标准构建、正式发布及整版验收仍待；不得用本地验证或代码合并替代这些状态。范围见[规划范围](scope-v0.94.0.md)、[设计](../superpowers/specs/2026-11-26-v0.94.0-supplemental-user-groups-design.md)、[计划](../superpowers/plans/2026-11-26-v0.94.0-supplemental-user-groups.md)与[验收](../implementation/v0.94.0-acceptance.md)。
+v0.93.0 已将既有单账号批量迁组扩展至自定义主组并合并 PR #424。v0.94.0 的补充自定义组成员关系保持唯一主组，补充组叠加非 protected 权限及显式域名授权。Task 1–4 实现及本地验证均已完成；PR #431/#432/#433/#436 已正常合并，PR #437 的准确审查、正常 squash 合并和 whole-owned 可恢复归档均已完成。PR #435 的 UI 代码仍待准确 CodeRabbit review 与正常集成。目标 CI、标准构建、正式发布及整版验收仍待；不得用本地验证或代码合并替代这些状态。范围见[规划范围](scope-v0.94.0.md)、[设计](../superpowers/specs/2026-11-26-v0.94.0-supplemental-user-groups-design.md)、[计划](../superpowers/plans/2026-11-26-v0.94.0-supplemental-user-groups.md)与[验收](../implementation/v0.94.0-acceptance.md)。
 
 2026-11-09：当前选择标签重命名、保存进度维护、Go 压缩安全维护及批量追加内部备注已分别交付；v0.52.1 手机放弃重试说明和实际计划名称已由 PR281 合并为 `82355d63e2b7111912ac2d5eb6b067a3e1c14b5a`，审查、独立核验及可恢复归档均完成。v0.53.0 账号默认每页条数已由 PR287 完整交付，接续 v0.53.1 永久重连测试维护已由 PR288 完整交付，浏览器原失败、机制诊断和单 E2E 恢复的区别见 [v0.53.1 验收](../implementation/v0.53.1-acceptance.md)。原 CI／本地执行身份分别保留，未正式发布。下表只列剩余扩展，不重复列已交付能力；历史“本版不实现”仅描述该版本范围。
 
