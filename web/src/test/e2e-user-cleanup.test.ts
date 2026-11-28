@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { cleanupCreatedUser, cleanupSupplementalGroupUser, runUserCleanupSteps } from '../../e2e/helpers/user-cleanup'
+import { cleanupCreatedUser, cleanupSupplementalGroupUser, cleanupSupplementalGroupUsers, runUserCleanupSteps } from '../../e2e/helpers/user-cleanup'
 
 it('still attempts to disable a user after migration cleanup fails', async () => {
   const calls: string[] = []
@@ -98,4 +98,32 @@ it('reads the fresh user revision after clearing memberships before restoring th
     'disable:created-user-id',
   ])
   expect(cleanupErrors).toEqual([])
+})
+
+it('continues fixture cleanup when one current-user snapshot read fails', async () => {
+  const calls: string[] = []
+  const cleanupErrors: unknown[] = []
+  const readError = new Error('injected user-list failure')
+
+  await cleanupSupplementalGroupUsers(
+    [{ id: 'first-user' }, { id: 'second-user' }],
+    async userId => {
+      calls.push(`read:${userId}`)
+      if (userId === 'first-user') throw readError
+      return { id: userId, group: 'admin', updatedAt: '2026-11-28T10:00:01.000001Z', supplementalGroups: [] }
+    },
+    async user => { calls.push(`clear:${user.id}`) },
+    async user => { calls.push(`change-group:${user.id}`) },
+    async userId => { calls.push(`disable:${userId}`) },
+    cleanupErrors,
+  )
+
+  expect(calls).toEqual([
+    'read:first-user',
+    'disable:first-user',
+    'read:second-user',
+    'change-group:second-user',
+    'disable:second-user',
+  ])
+  expect(cleanupErrors).toEqual([readError])
 })

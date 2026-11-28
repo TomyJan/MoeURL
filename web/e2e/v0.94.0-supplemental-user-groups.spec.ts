@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 import type { APIRequestContext, BrowserContext, Page, TestInfo } from '@playwright/test'
-import { cleanupSupplementalGroupUser } from './helpers/user-cleanup'
+import { cleanupSupplementalGroupUsers } from './helpers/user-cleanup'
 import { e2eAdminPassword, e2eAdminUsername, expectNoHorizontalOverflow } from './support'
 
 const membershipPath = '/api/v1/admin/user/update-group-memberships'
@@ -142,19 +142,14 @@ for (const width of [1280, 390]) {
       try { await attachScreenshot(page, info, `supplemental-groups-failure-${width}-${locale}`) } catch (captureError) { cleanupErrors.push(captureError) }
     } finally {
       try {
-        const currentUsers = await users(root.request)
-        for (const created of createdUsers) {
-          const current = currentUsers.find(user => user.id === created.id)
-          await cleanupSupplementalGroupUser(
-            created.id,
-            current,
-            user => post(root.request, '/admin/user/update-group-memberships', { id: user.id, groupKeys: [], expectedUpdatedAt: user.updatedAt }),
-            async userId => (await users(root.request)).find(user => user.id === userId),
-            user => post(root.request, '/admin/user/change-group', { id: user.id, groupKey: 'user', expectedUpdatedAt: user.updatedAt }),
-            userId => post(root.request, '/admin/user/update', { id: userId, nickname: 'v0.94 supplemental fixture', status: 'disabled' }),
-            cleanupErrors,
-          )
-        }
+        await cleanupSupplementalGroupUsers(
+          createdUsers,
+          async userId => (await users(root.request)).find(user => user.id === userId),
+          user => post(root.request, '/admin/user/update-group-memberships', { id: user.id, groupKeys: [], expectedUpdatedAt: user.updatedAt }),
+          user => post(root.request, '/admin/user/change-group', { id: user.id, groupKey: 'user', expectedUpdatedAt: user.updatedAt }),
+          userId => post(root.request, '/admin/user/update', { id: userId, nickname: 'v0.94 supplemental fixture', status: 'disabled' }),
+          cleanupErrors,
+        )
       } catch (error) { cleanupErrors.push(error) }
       for (const created of createdGroups) {
         try {

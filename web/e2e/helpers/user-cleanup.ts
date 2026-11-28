@@ -13,6 +13,10 @@ export interface SupplementalUserCleanupSnapshot extends UserCleanupSnapshot {
   supplementalGroups: Array<{ key: string }>
 }
 
+export interface CreatedUserCleanupTarget {
+  id: string
+}
+
 /** Runs test-fixture migration and disable cleanup while collecting failures. */
 export async function runUserCleanupSteps(steps: UserCleanupSteps, cleanupErrors: unknown[]): Promise<void> {
   if (steps.changeGroup) {
@@ -67,4 +71,24 @@ export async function cleanupSupplementalGroupUser(
   }
 
   await cleanupCreatedUser(createdUserId, cleanupSnapshot, changeGroup, disable, cleanupErrors)
+}
+
+/** Reads and cleans each registered supplemental-group fixture independently so one read failure cannot skip other users. */
+export async function cleanupSupplementalGroupUsers(
+  createdUsers: readonly CreatedUserCleanupTarget[],
+  readCurrentUser: (userId: string) => Promise<SupplementalUserCleanupSnapshot | undefined>,
+  clearSupplementalGroups: (user: SupplementalUserCleanupSnapshot) => Promise<unknown>,
+  changeGroup: (user: UserCleanupSnapshot) => Promise<unknown>,
+  disable: (userId: string) => Promise<unknown>,
+  cleanupErrors: unknown[],
+): Promise<void> {
+  for (const { id } of createdUsers) {
+    let currentUser: SupplementalUserCleanupSnapshot | undefined
+    try {
+      currentUser = await readCurrentUser(id)
+    } catch (error) {
+      cleanupErrors.push(error)
+    }
+    await cleanupSupplementalGroupUser(id, currentUser, clearSupplementalGroups, readCurrentUser, changeGroup, disable, cleanupErrors)
+  }
 }
