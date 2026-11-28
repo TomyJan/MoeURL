@@ -156,7 +156,7 @@ async function save() {
       ? t('supplementalMembership.conflict')
       : t('supplementalMembership.failed'))
   } finally {
-    if (alive && currentRevision === revision && identity.isCurrent(scope)) {
+    if (alive && currentRevision === revision && identity.isCurrent(scope) && allowed.value) {
       pending.value = false
       emit('pending', false)
       emit('close')

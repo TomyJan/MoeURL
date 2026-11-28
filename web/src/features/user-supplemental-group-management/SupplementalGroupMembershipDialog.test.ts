@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
+import { toast } from 'vue-sonner'
 import { componentStubs } from '@/test/component-stubs'
 import SupplementalGroupMembershipDialog from './SupplementalGroupMembershipDialog.vue'
 import type { UserGroup } from '@/entities/user-group/api'
@@ -23,6 +24,7 @@ const groups: UserGroup[] = [
   { key: 'custom-support', name: 'Support', description: '', builtin: false, editable: true, memberCount: 0, permissions: [], updatedAt: '2026-01-01T00:00:00Z' },
 ]
 const clients: QueryClient[] = []
+const flushPromises = () => new Promise<void>(resolve => setImmediate(resolve))
 
 /** Mounts the actual membership dialog with a controlled HTTP boundary. */
 function mount(props = { target, groups, groupsReady: true, groupsLoading: false, groupsError: false }) {
@@ -33,7 +35,7 @@ function mount(props = { target, groups, groupsReady: true, groupsLoading: false
   return { ...view, client }
 }
 
-afterEach(() => { clients.splice(0).forEach(client => client.clear()); vi.unstubAllGlobals() })
+afterEach(() => { clients.splice(0).forEach(client => client.clear()); vi.unstubAllGlobals(); vi.clearAllMocks() })
 
 describe('supplemental group membership dialog', () => {
   it('excludes the custom primary group while saving other supplemental groups', async () => {
@@ -210,9 +212,12 @@ describe('supplemental group membership dialog', () => {
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1))
     await view.rerender({ target: { ...target, updatedAt: '2026-11-26T01:03:00Z' }, groups, groupsReady: true, groupsLoading: false, groupsError: false })
     expect(view.emitted().close).toHaveLength(1)
+    expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true)
     pending.resolve(new Response(JSON.stringify({ code: 0, message: 'OK', data: { user: target }, meta: {} })))
-    await waitFor(() => expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true))
+    await flushPromises()
     expect(view.emitted().refresh).toBeUndefined()
+    expect(toast.success).not.toHaveBeenCalled()
+    expect(toast.error).not.toHaveBeenCalled()
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(view.emitted().close).toHaveLength(1)
     await fireEvent.click(screen.getByRole('button', { name: 'supplementalMembership.cancel' }))
@@ -229,9 +234,11 @@ describe('supplemental group membership dialog', () => {
     await fireEvent.click(screen.getByRole('button', { name: 'supplementalMembership.save' }))
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1))
     await view.rerender({ target: { ...target, updatedAt: '2026-11-26T01:03:00Z' }, groups, groupsReady: true, groupsLoading: false, groupsError: false })
+    expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true)
     pending.reject(new Error('stale target failure'))
-    await waitFor(() => expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true))
+    await flushPromises()
     expect(view.emitted().refresh).toBeUndefined()
+    expect(toast.error).not.toHaveBeenCalled()
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
 
@@ -246,9 +253,12 @@ describe('supplemental group membership dialog', () => {
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1))
     view.client.setQueryData(['auth', 'me'], { user: { id: '11111111-1111-4111-8111-111111111111', username: 'manager', group: 'user', permissions: [] } })
     await waitFor(() => expect(view.emitted().close).toHaveLength(1))
+    expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true)
     pending.resolve(new Response(JSON.stringify({ code: 0, message: 'OK', data: { user: target }, meta: {} })))
-    await waitFor(() => expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true))
+    await flushPromises()
     expect(view.emitted().refresh).toBeUndefined()
+    expect(toast.success).not.toHaveBeenCalled()
+    expect(toast.error).not.toHaveBeenCalled()
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
 
@@ -263,9 +273,11 @@ describe('supplemental group membership dialog', () => {
     await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1))
     view.client.setQueryData(['auth', 'me'], { user: { id: '11111111-1111-4111-8111-111111111111', username: 'manager', group: 'user', permissions: [] } })
     await waitFor(() => expect(view.emitted().close).toHaveLength(1))
+    expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true)
     pending.reject(new Error('stale authorization failure'))
-    await waitFor(() => expect((screen.getByRole('button', { name: 'supplementalMembership.save' }) as HTMLButtonElement).disabled).toBe(true))
+    await flushPromises()
     expect(view.emitted().refresh).toBeUndefined()
+    expect(toast.error).not.toHaveBeenCalled()
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
 })

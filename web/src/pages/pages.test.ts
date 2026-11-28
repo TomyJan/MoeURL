@@ -2609,7 +2609,7 @@ describe('pages', () => {
     // eslint-disable-next-line vue/one-component-per-file -- isolated event stub for unmount race coverage
     const refreshStub = defineComponent({
       emits: ['refresh'],
-      template: '<button @click="$emit(\'refresh\', false)">refresh-supplemental</button>',
+      template: '<button @click="$emit(\'refresh\', true)">refresh-supplemental</button>',
     })
     const view = mount(AdminUsersPage, { SupplementalGroupMembershipDialog: refreshStub })
     await fireEvent.click(screen.getByRole('button', { name: 'adminUsers.actions.more' }))
@@ -2617,8 +2617,15 @@ describe('pages', () => {
     await fireEvent.click(screen.getByRole('button', { name: 'refresh-supplemental' }))
     expect(listRefetch).toHaveBeenCalledWith({ throwOnError: true })
     view.unmount()
-    readback.resolve({ isError: false })
-    await nextTick()
+    const successToast = vi.spyOn(toast, 'success')
+    try {
+      readback.resolve({ isError: false })
+      await new Promise<void>(resolve => setImmediate(resolve))
+      await nextTick()
+      expect(successToast).not.toHaveBeenCalled()
+    } finally {
+      successToast.mockRestore()
+    }
   })
 
   it.each(['success', 'conflict'])('keeps a pending membership request alive across a target revision change and unlocks only after readback: %s', async outcome => {

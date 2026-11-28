@@ -1,10 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/vue'
 import { afterEach, expect, it, vi } from 'vitest'
-import { batchAlice, batchBob, batchGroups, batchManager, confirmBatchMembership, mountBatchMembership, openBatchMembership } from '@/test/user-batch-group'
+import { batchAlice, batchBob, batchGroups, batchManager, confirmBatchMembership, membershipResponse, mountBatchMembership, openBatchMembership } from '@/test/user-batch-group'
 import UserBatchGroupChangeDialog from './UserBatchGroupChangeDialog.vue'
 import { componentStubs } from '@/test/component-stubs'
 import { createI18n } from 'vue-i18n'
 import { messages } from '@/app/i18n'
+import { createDeferred } from '@/test/deferred'
 
 let view: ReturnType<typeof mountBatchMembership>
 afterEach(() => { cleanup(); view?.client.clear(); vi.unstubAllGlobals() })
@@ -155,10 +156,40 @@ it('does not expose the supplemental manager for a builtin account', async () =>
   expect((screen.getByRole('button', { name: 'More actions' }) as HTMLButtonElement).disabled).toBe(true)
 })
 
-it('keeps the page barrier until a successful supplemental membership is read back', async () => {
+it.each(['users', 'groups'] as const)('keeps the page barrier until both supplemental reads finish (%s first)', async firstRead => {
+  const initialUser: typeof batchAlice = { ...batchAlice, group: 'admin', supplementalGroups: [] }
+  const updatedUser: typeof batchAlice = {
+    ...initialUser,
+    updatedAt: '2026-10-28T01:02:03.123457Z',
+    supplementalGroups: [{ key: 'custom-ops', name: 'Operations' }],
+  }
+  const userReadback = createDeferred<Response>()
+  const groupReadback = createDeferred<Response>()
+  const userListPath = '/api/v1/admin/user/list?page=1&pageSize=20'
+  const groupListPath = '/api/v1/admin/user-group/list'
+  let userListCalls = 0
+  let groupListCalls = 0
+  const userListResponse = (items: typeof batchAlice[]) => membershipResponse(
+    { items }, 0, 200, { page: 1, pageSize: 20, total: items.length },
+  )
+  const groupListResponse = (extraGroups: { key: string; name: string }[] = []) => membershipResponse({
+    groups: [
+      ...batchGroups,
+      { key: 'custom-ops', name: 'Operations', description: '', builtin: false, editable: true, memberCount: 0, permissions: [], updatedAt: '2026-10-28T00:00:00Z' },
+      ...extraGroups.map(({ key, name }) => ({
+        key, name, description: '', builtin: false, editable: true, memberCount: 0, permissions: [], updatedAt: '2026-10-28T00:00:00Z',
+      })),
+    ],
+    permissions: [{ key: 'admin:access', category: 'administration', protected: true }],
+    presets: (['restricted', 'basic', 'standard'] as const).map(key => ({ key, applicableGroups: ['user', 'admin'], permissions: [] })),
+  })
   view = mountBatchMembership({
-    users: [{ ...batchAlice, group: 'admin', supplementalGroups: [] }],
+    users: [initialUser],
     customGroups: [{ key: 'custom-ops', name: 'Operations' }],
+    overrides: {
+      [userListPath]: () => ++userListCalls === 1 ? userListResponse([initialUser]) : userReadback.promise,
+      [groupListPath]: () => ++groupListCalls === 1 ? groupListResponse() : groupReadback.promise,
+    },
   })
   await screen.findByText('alice')
   const row = screen.getByTestId('console-user-row')
@@ -168,7 +199,36 @@ it('keeps the page barrier until a successful supplemental membership is read ba
   await fireEvent.click(dialog.getByRole('checkbox', { name: 'Operations' }))
   await fireEvent.click(dialog.getByRole('checkbox', { name: 'I verified the account and complete supplemental group set, and approve revoking all existing sessions' }))
   await fireEvent.click(dialog.getByRole('button', { name: 'Save supplemental groups' }))
-  await waitFor(() => expect(within(row).getByText('Operations')).toBeTruthy())
-  await waitFor(() => expect((within(row).getByRole('button', { name: 'More actions' }) as HTMLButtonElement).disabled).toBe(false))
+  await waitFor(() => {
+    expect(userListCalls).toBe(2)
+    expect(groupListCalls).toBe(2)
+  })
+  const actions = within(row).getByRole('button', { name: 'More actions' }) as HTMLButtonElement
+  expect(actions.disabled).toBe(true)
+
+  const readGroupKeys = () => {
+    const query = view.client.getQueryCache().getAll().find(item => item.queryKey[0] === 'admin-user-groups')
+    const data = query?.state.data as { groups: Array<{ key: string }> } | undefined
+    return data?.groups.map(group => group.key) ?? []
+  }
+  const releaseUsers = async () => {
+    userReadback.resolve(userListResponse([updatedUser]))
+    await waitFor(() => expect(within(row).getByText('Operations')).toBeTruthy())
+  }
+  const releaseGroups = async () => {
+    groupReadback.resolve(groupListResponse([{ key: 'custom-quality', name: 'Quality' }]))
+    await waitFor(() => expect(readGroupKeys()).toContain('custom-quality'))
+  }
+  if (firstRead === 'users') {
+    await releaseUsers()
+    expect(actions.disabled).toBe(true)
+    await releaseGroups()
+  } else {
+    await releaseGroups()
+    expect(actions.disabled).toBe(true)
+    await releaseUsers()
+  }
+  await waitFor(() => expect(actions.disabled).toBe(false))
+  expect(readGroupKeys()).toContain('custom-quality')
   expect(view.state.writes.filter(write => write.path === '/api/v1/admin/user/update-group-memberships')).toHaveLength(1)
 })
