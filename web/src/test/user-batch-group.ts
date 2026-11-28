@@ -51,10 +51,12 @@ export function mountBatchMembership(options: { user?: CurrentUser; users?: User
     if (path === '/api/v1/admin/user/update-group-memberships' && input) {
       const current = state.users.find(item => item.id === input.id)
       if (!current || current.updatedAt !== input.expectedUpdatedAt) return membershipResponse(null, 300105)
-      const groupKeys = input.groupKeys as string[]
+      const groupKeys = [...(input.groupKeys as string[])].sort()
+      const previousKeys = current.supplementalGroups.map(({ key }) => key).sort()
+      const changed = previousKeys.length !== groupKeys.length || previousKeys.some((key, index) => key !== groupKeys[index])
       const names = new Map((options.customGroups ?? []).map(group => [group.key, group.name]))
       current.supplementalGroups = groupKeys.map(key => ({ key, name: names.get(key) ?? key }))
-      current.updatedAt = '2026-10-28T01:03:05.000001Z'
+      if (changed) current.updatedAt = new Date(Date.parse(current.updatedAt) + 1).toISOString()
       return membershipResponse({ user: { ...current } })
     }
     if (path.startsWith('/api/v1/admin/user/list?')) return membershipResponse({ items: state.users }, 0, 200, { page: 1, pageSize: 20, total: state.users.length })

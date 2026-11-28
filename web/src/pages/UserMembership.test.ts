@@ -2,6 +2,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/vu
 import { afterEach, expect, it, vi } from 'vitest'
 import { batchAlice, batchBob, batchManager, membershipResponse, mountBatchMembership } from '@/test/user-batch-group'
 import { createDeferred } from '@/test/deferred'
+import { updateUserGroupMemberships } from '@/entities/user/supplemental-group-membership'
 
 let view: ReturnType<typeof mountBatchMembership>
 afterEach(() => { cleanup(); view?.client.clear(); vi.unstubAllGlobals() })
@@ -11,6 +12,29 @@ it('displays server-provided custom group names instead of opaque keys', async (
   view = mountBatchMembership({ users: [{ ...batchAlice, group: key }], customGroups: [{ key, name: 'Operations' }] })
   await screen.findByText('Operations')
   expect(screen.queryByText(key)).toBeNull()
+})
+
+it('advances the fixture revision after each membership change and rejects stale snapshots', async () => {
+  view = mountBatchMembership({
+    users: [{ ...batchAlice }],
+    customGroups: [
+      { key: 'custom-ops', name: 'Operations' },
+      { key: 'custom-support', name: 'Support' },
+    ],
+  })
+  await screen.findByText('alice')
+
+  const originalRevision = view.state.users[0]!.updatedAt
+  const first = await updateUserGroupMemberships({ id: batchAlice.id, groupKeys: ['custom-ops'], expectedUpdatedAt: originalRevision })
+  expect(first.user.updatedAt).not.toBe(originalRevision)
+  const noOp = await updateUserGroupMemberships({ id: batchAlice.id, groupKeys: ['custom-ops'], expectedUpdatedAt: first.user.updatedAt })
+  expect(noOp.user.updatedAt).toBe(first.user.updatedAt)
+  const second = await updateUserGroupMemberships({ id: batchAlice.id, groupKeys: ['custom-support'], expectedUpdatedAt: noOp.user.updatedAt })
+  expect(second.user.updatedAt).not.toBe(noOp.user.updatedAt)
+
+  await expect(updateUserGroupMemberships({ id: batchAlice.id, groupKeys: ['custom-ops'], expectedUpdatedAt: originalRevision }))
+    .rejects.toMatchObject({ code: 300105 })
+  expect(view.state.users[0]!.supplementalGroups).toEqual([{ key: 'custom-support', name: 'Support' }])
 })
 
 it('reads no private list before current auth succeeds and never renders the old shared list cache', async () => {

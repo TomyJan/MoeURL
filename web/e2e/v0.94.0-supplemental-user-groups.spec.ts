@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 import type { APIRequestContext, BrowserContext, Page, TestInfo } from '@playwright/test'
-import { cleanupCreatedUser } from './helpers/user-cleanup'
+import { cleanupSupplementalGroupUser } from './helpers/user-cleanup'
 import { e2eAdminPassword, e2eAdminUsername, expectNoHorizontalOverflow } from './support'
 
 const membershipPath = '/api/v1/admin/user/update-group-memberships'
@@ -145,12 +145,11 @@ for (const width of [1280, 390]) {
         const currentUsers = await users(root.request)
         for (const created of createdUsers) {
           const current = currentUsers.find(user => user.id === created.id)
-          if (current?.supplementalGroups.length) {
-            await post(root.request, '/admin/user/update-group-memberships', { id: current.id, groupKeys: [], expectedUpdatedAt: current.updatedAt })
-          }
-          await cleanupCreatedUser(
+          await cleanupSupplementalGroupUser(
             created.id,
-            current ? { ...current, updatedAt: (await users(root.request)).find(user => user.id === created.id)?.updatedAt ?? current.updatedAt } : undefined,
+            current,
+            user => post(root.request, '/admin/user/update-group-memberships', { id: user.id, groupKeys: [], expectedUpdatedAt: user.updatedAt }),
+            async userId => (await users(root.request)).find(user => user.id === userId),
             user => post(root.request, '/admin/user/change-group', { id: user.id, groupKey: 'user', expectedUpdatedAt: user.updatedAt }),
             userId => post(root.request, '/admin/user/update', { id: userId, nickname: 'v0.94 supplemental fixture', status: 'disabled' }),
             cleanupErrors,

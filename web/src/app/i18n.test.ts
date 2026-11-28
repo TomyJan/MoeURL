@@ -11,6 +11,11 @@ function readBackendPermissionCatalog(): Array<{ key: string }> {
 }
 
 describe('i18n', () => {
+  it('does not claim conflict readback completed before the page reads the latest state', () => {
+    expect(messages['zh-CN'].supplementalMembership.conflict).toBe('账号已被其他操作修改；本次编辑已取消，请读取并核对最新状态。')
+    expect(messages.en.supplementalMembership.conflict).toBe('This account changed elsewhere. The edit was canceled. Read and verify the latest state before continuing.')
+  })
+
   it('labels time-zone choices and safe device fallbacks in both actual locales', () => {
     for (const locale of ['zh-CN', 'en'] as const) {
       for (const key of ['title', 'description', 'zone', 'device', 'save', 'saved', 'retry', 'reload', 'conflict', 'loadFailed', 'saveFailed', 'unavailable', 'invalid', 'usingDevice', 'displayUnavailable', 'unsupported']) {
