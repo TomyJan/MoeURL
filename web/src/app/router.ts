@@ -4,9 +4,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import type { CurrentUser } from '@/entities/auth/api'
 import { me } from '@/entities/auth/api'
 import HomePage from '@/pages/HomePage.vue'
-import LoginPage from '@/pages/LoginPage.vue'
-import NotFoundPage from '@/pages/NotFoundPage.vue'
-import SetupPage from '@/pages/SetupPage.vue'
 
 type AccessGuard = NavigationGuard & (() => Promise<true | string | RouteLocationRaw>)
 type AccessDecision = true | string | RouteLocationRaw
@@ -97,8 +94,8 @@ function requireInsightAccess(capability: string): AccessGuard {
 export const routes: RouteRecordRaw[] = [
   // Keep the public homepage before the ConsoleShell parent: both records use '/', and vue-router resolves by definition order.
   { path: '/', component: HomePage },
-  { path: '/setup', component: SetupPage },
-  { path: '/login', component: LoginPage },
+  { path: '/setup', component: () => import('@/pages/SetupPage.vue') },
+  { path: '/login', component: () => import('@/pages/LoginPage.vue') },
   { path: '/go/:slug', component: () => import('@/pages/RedirectPage.vue') },
   {
     path: '/',
@@ -183,7 +180,7 @@ export const routes: RouteRecordRaw[] = [
       },
     ],
   },
-  { path: '/:pathMatch(.*)*', component: NotFoundPage },
+  { path: '/:pathMatch(.*)*', component: () => import('@/pages/NotFoundPage.vue') },
 ]
 
 export const router = createRouter({

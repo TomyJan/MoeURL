@@ -39,6 +39,11 @@ it('keeps admin-only selectors out of the homepage static import graph', { timeo
   const consoleShell = /src\/widgets\/console-shell\/ConsoleShell\.vue$/
   expect(liveModules(chunks).some(id => consoleShell.test(id))).toBe(true)
   expect(liveModules(chunks.filter(chunk => visited.has(chunk.fileName))).filter(id => consoleShell.test(id))).toEqual([])
+  for (const page of ['LoginPage', 'SetupPage', 'NotFoundPage']) {
+    const pageModule = new RegExp(`src/pages/${page}\\.vue$`)
+    expect(liveModules(chunks).some(id => pageModule.test(id))).toBe(true)
+    expect(liveModules(chunks.filter(chunk => visited.has(chunk.fileName))).filter(id => pageModule.test(id))).toEqual([])
+  }
   const zod = /node_modules\/zod\//
   const vuetifyComponent = /node_modules\/vuetify\/lib\/components\//
   const zodModules = liveModules(chunks).filter(id => zod.test(id))
