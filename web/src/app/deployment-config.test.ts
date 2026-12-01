@@ -679,7 +679,6 @@ describe('deployment configuration', () => {
 
     expect(groups?.map(({ name }) => name)).toEqual(expect.arrayContaining([
       'vendor-vue',
-      'vendor-vuetify',
       'vendor-chart',
       'vendor-qrcode',
     ]))
@@ -726,15 +725,6 @@ describe('deployment configuration', () => {
     expect(goDataRoute.test('/go/abc123/continue')).toBe(true)
     expect(goDataRoute.test('/go/abc123')).toBe(false)
     expect(goDataRoute.test('/go/abc123/settings')).toBe(false)
-  })
-
-  it('registers only the Vuetify components used by the application', () => {
-    const vuetify = readFileSync(resolve(repositoryRoot, 'web/src/app/vuetify.ts'), 'utf8')
-
-    expect(vuetify).not.toContain("import * as components from 'vuetify/components'")
-    for (const component of ['VAlert', 'VApp', 'VBtn', 'VDialog', 'VTextField']) {
-      expect(vuetify).toContain(component)
-    }
   })
 
   it('disables the Node 26 Web Storage global for Vitest workers', () => {

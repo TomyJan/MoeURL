@@ -15,8 +15,9 @@ import AccountPreferencesPanel from '@/features/account-preferences/AccountPrefe
 import LoginPage from './LoginPage.vue'
 
 const navigation = vi.hoisted(() => ({ push: vi.fn() }))
+const themeRuntime = vi.hoisted(() => ({ name: { value: 'moeurlLight' } }))
 vi.mock('vue-router', async (original) => ({ ...await original<typeof import('vue-router')>(), useRoute: () => ({ query: {} }), useRouter: () => navigation }))
-vi.mock('vuetify', () => ({ useTheme: () => ({ global: { name: { value: 'moeurlLight' } } }) }))
+vi.mock('vuetify', () => ({ useTheme: () => ({ change: (name: string) => { themeRuntime.name.value = name }, global: { name: themeRuntime.name } }) }))
 vi.mock('vue-sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 vi.mock('@/entities/auth/api', () => ({ login: vi.fn(), me: vi.fn() }))
 vi.mock('@/entities/oidc/api', async (original) => ({ ...await original<typeof import('@/entities/oidc/api')>(), getLoginMethods: vi.fn() }))

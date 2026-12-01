@@ -18,6 +18,7 @@ function mockPreferenceRuntime(
   const state = {
     locale: { value: 'zh-CN' },
     themeName: { value: 'moeurlLight' },
+    changeTheme: vi.fn((name: string) => { state.themeName.value = name }),
   }
 
   vi.doMock('vue-i18n', () => ({
@@ -27,6 +28,7 @@ function mockPreferenceRuntime(
   }))
   vi.doMock('vuetify', () => ({
     useTheme: () => ({
+      change: state.changeTheme,
       global: {
         name: state.themeName,
       },
@@ -79,6 +81,7 @@ describe('useAppPreferences', () => {
     resetAccountPreferences()
     expect(state.locale.value).toBe('zh-CN')
     expect(state.themeName.value).toBe('moeurlLight')
+    expect(state.changeTheme).toHaveBeenCalled()
   })
   it('preserves per-field manual choices over late hydration but applies an explicit save', async () => {
     const state = mockPreferenceRuntime('light', vi.fn(() => ({ matches: false })), 'zh-CN')

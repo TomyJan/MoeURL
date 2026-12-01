@@ -19,7 +19,7 @@ const language = ref<LanguagePreference>('zh-CN')
 const themeMode = ref<ThemePreference>('system')
 let preferencesLoaded = false
 let systemThemeListenerInstalled = false
-let activeThemeName: { value: string } | undefined
+let activeTheme: ReturnType<typeof useTheme> | undefined
 let activeLocale: { value: string } | undefined
 let baselineLanguage: LanguagePreference = 'zh-CN'
 let baselineTheme: ThemePreference = 'system'
@@ -27,6 +27,11 @@ let accountLanguage: LanguagePreference | null = null
 let accountTheme: ThemePreference | null = null
 let manualLanguage = false
 let manualTheme = false
+
+/** Switches themes through Vuetify 4's supported public API. */
+function changeActiveTheme(theme: ReturnType<typeof useTheme>, name: string) {
+  theme.change(name)
+}
 
 /** Removes identity-scoped overrides immediately when a session is replaced or revoked. */
 export function resetAccountPreferences() {
@@ -42,14 +47,14 @@ function renderPreferences() {
   language.value = manualLanguage ? baselineLanguage : accountLanguage ?? baselineLanguage
   themeMode.value = manualTheme ? baselineTheme : accountTheme ?? baselineTheme
   if (activeLocale) activeLocale.value = language.value
-  if (activeThemeName) activeThemeName.value = resolveVuetifyTheme(themeMode.value)
+  if (activeTheme) changeActiveTheme(activeTheme, resolveVuetifyTheme(themeMode.value))
 }
 
 /** Provides the shared language and theme state synchronized with vue-i18n and Vuetify. */
 export function useAppPreferences() {
   const { locale } = useI18n()
   const theme = useTheme()
-  activeThemeName = theme.global.name
+  activeTheme = theme
   activeLocale = locale
 
   if (!preferencesLoaded) {
@@ -124,6 +129,6 @@ function installSystemThemeListener() {
     if (themeMode.value !== 'system') {
       return
     }
-    activeThemeName!.value = resolveVuetifyTheme('system')
+    if (activeTheme) changeActiveTheme(activeTheme, resolveVuetifyTheme('system'))
   })
 }

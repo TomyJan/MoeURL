@@ -37,7 +37,7 @@ describe('fixed site accent application', () => {
         expect((lum[0] + .05) / (lum[1] + .05)).toBeGreaterThanOrEqual(4.5)
       }
     }
-    plugin.theme.global.name.value = 'moeurlLight'
+    plugin.theme.change('moeurlLight')
     expect(plugin.theme.current.value.colors.primary).toBe(lp)
   })
 })

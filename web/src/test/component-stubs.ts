@@ -54,6 +54,11 @@ export const componentStubs: Record<string, Component> = {
     emits: ['update:modelValue'],
     template: '<div v-if="modelValue" role="dialog"><slot /></div>',
   },
+  VAutocomplete: {
+    props: ['disabled', 'items', 'label', 'modelValue', 'errorMessages'],
+    emits: ['update:modelValue'],
+    template: '<div><select :aria-label="label || \'select\'" :disabled="disabled" :value="modelValue" @change="$emit(\'update:modelValue\', $event.target.value)"><option v-for="item in items" :key="typeof item === \'string\' ? item : item.value" :value="typeof item === \'string\' ? item : item.value">{{ typeof item === \'string\' ? item : item.title }}</option></select><span v-if="errorMessages">{{ errorMessages }}</span></div>',
+  },
   VMain: { template: '<div><slot /></div>' },
   VList: { props: ['density', 'nav'], template: '<ul><slot /></ul>' },
   VListItem: {

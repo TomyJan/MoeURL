@@ -7,7 +7,6 @@ import HomePage from '@/pages/HomePage.vue'
 import LoginPage from '@/pages/LoginPage.vue'
 import NotFoundPage from '@/pages/NotFoundPage.vue'
 import SetupPage from '@/pages/SetupPage.vue'
-import ConsoleShell from '@/widgets/console-shell/ConsoleShell.vue'
 
 type AccessGuard = NavigationGuard & (() => Promise<true | string | RouteLocationRaw>)
 type AccessDecision = true | string | RouteLocationRaw
@@ -103,7 +102,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/go/:slug', component: () => import('@/pages/RedirectPage.vue') },
   {
     path: '/',
-    component: ConsoleShell,
+    component: () => import('@/widgets/console-shell/ConsoleShell.vue'),
     children: [
       {
         path: '/admin/dashboard', component: () => import('@/pages/AdminDashboardPage.vue'),

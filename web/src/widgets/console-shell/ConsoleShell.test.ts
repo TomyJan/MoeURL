@@ -16,6 +16,7 @@ const state = vi.hoisted(() => ({
   queryResult: {},
   routePath: undefined as unknown as { value: string },
   routeMeta: undefined as unknown as { value: Record<string, boolean | string> },
+  themeName: { value: 'moeurlLight' },
 }))
 
 vi.mock('vue-i18n', () => ({
@@ -27,8 +28,9 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('vuetify', () => ({
   useTheme: () => ({
+    change: (name: string) => { state.themeName.value = name },
     global: {
-      name: ref('moeurlLight'),
+      name: state.themeName,
     },
   }),
 }))

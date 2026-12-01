@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
+import vuetify from 'vite-plugin-vuetify'
 import { loadBuildMetadata } from './scripts/build-version.mjs'
 
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -9,7 +10,7 @@ const buildMetadata = loadBuildMetadata(repositoryRoot)
 
 export default defineConfig({
   define: { __MOEURL_BUILD__: JSON.stringify(buildMetadata) },
-  plugins: [vue()],
+  plugins: [vue(), vuetify({ autoImport: true })],
   build: {
     rolldownOptions: {
       output: {
@@ -21,8 +22,8 @@ export default defineConfig({
               priority: 40,
             },
             {
-              name: 'vendor-vuetify',
-              test: /node_modules[\\/]vuetify[\\/]/,
+              name: 'vendor-zod',
+              test: /node_modules[\\/]zod[\\/]/,
               priority: 30,
             },
             {
