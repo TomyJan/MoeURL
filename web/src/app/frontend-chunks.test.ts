@@ -41,6 +41,8 @@ it('keeps admin-only selectors out of the homepage static import graph', { timeo
   expect(liveModules(chunks.filter(chunk => visited.has(chunk.fileName))).filter(id => consoleShell.test(id))).toEqual([])
   const zod = /node_modules\/zod\//
   const vuetifyComponent = /node_modules\/vuetify\/lib\/components\//
+  const zodModules = liveModules(chunks).filter(id => zod.test(id))
+  expect(zodModules.length).toBeGreaterThan(0)
   const colocatedHeavyModules = chunks.filter(chunk => {
     const ids = Object.entries(chunk.modules).filter(([, module]) => module.renderedLength > 0).map(([id]) => id.replaceAll('\\', '/'))
     return ids.some(id => zod.test(id)) && ids.some(id => vuetifyComponent.test(id))
