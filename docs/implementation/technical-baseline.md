@@ -1,5 +1,9 @@
 # 技术基线
 
+## 公开发现文件基线（2026-12-02）
+
+`pnpm build` 先运行 `node scripts/generate-discovery-files.mjs`，将确定性生成的 `robots.txt`、`sitemap.xml`、`llms.txt` 放入 `web/public/`，再由 Vite 原样复制到 `web/dist`；Go `internal/http` 对三条根路径显式提供文本/XML Content-Type。正式 Origin 默认为 `https://zi5.cc/`，自托管可通过 build-arg `MOEURL_DISCOVERY_BASE_URL` 覆盖，本地回环 HTTP 只用于开发构建覆盖；该 build-arg 不进入运行容器。Go 静态路由不对未知 URL 做 SPA fallback，除首页外的客户端私有／运行时页面通过 `X-Robots-Tag: noindex` 保持可读但不作为索引入口。
+
 ## 当前实施（2026-11-26，v0.94.0）
 
 v0.94.0 保持 Go／Chi／SQLC／Goose／PostgreSQL 技术栈，不新增依赖。migration `00051` 建立用户到自定义补充组的 UUID 关系；Down 在存在关系数据时 fail closed。Task 2 增加 `POST /api/v1/admin/user/update-group-memberships` 完整集合 CAS，沿用 HTTP 200 + 数字业务码、no-store 和数据库 Session／审计事务；列表及 `auth/me` 保留原主组字段并返回补充组。当前 Go 验证和 SQLC 生成证据见[v0.94 验收](v0.94.0-acceptance.md)；权限 Resolver、域名、前端、目标 CI 和发布仍待对应验收，不得用当前结果替代。

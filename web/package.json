@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vue-tsc --noEmit && vite build",
+    "generate:discovery": "node scripts/generate-discovery-files.mjs",
+    "build": "node scripts/generate-discovery-files.mjs && vue-tsc --noEmit && vite build",
     "lint": "eslint .",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",

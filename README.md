@@ -45,6 +45,10 @@ v0.31.0 已由 [PR #229](https://github.com/TomyJan/MoeURL/pull/229) 合并为 `
 - Vue 3 + Vuetify 4 前端，支持主题、国际化和 PWA 基础能力。
 - 系统设置：站点名称、默认语言／主题、纯文本页脚及带登录入口保护的本地登录开关；Powered by 版本署名固定展示。
 
+### 搜索与机器可读入口
+
+构建会通过 `web/scripts/generate-discovery-files.mjs` 将根路径的 `robots.txt`、`sitemap.xml` 和 `llms.txt` 复制到最终 `web/dist`。默认正式 Origin 为 `https://zi5.cc/`；自托管构建可用独立的 `MOEURL_DISCOVERY_BASE_URL` 覆盖，未设置时才复用 `MOEURL_PUBLIC_BASE_URL`（本地回环 HTTP 仅用于开发验证）。sitemap 只列出稳定公开首页；登录、设置、控制台、管理页和运行时短链不作为索引入口。`robots.txt` 保留现有允许公开爬取的策略，并分别标注搜索、AI 搜索、训练和用户触发访问的用途；robots 不是访问控制。
+
 ## 技术栈
 
 - 后端：Go、Chi、SQLC、Goose、PostgreSQL。

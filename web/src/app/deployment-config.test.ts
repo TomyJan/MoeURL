@@ -152,8 +152,19 @@ describe('deployment configuration', () => {
   it('passes optional OIDC runtime configuration through Compose', () => {
     const compose = readFileSync(resolve(repositoryRoot, 'docker-compose.yml'), 'utf8')
     const exampleEnv = readFileSync(resolve(repositoryRoot, '.env.example'), 'utf8')
+    const dockerfile = readFileSync(resolve(repositoryRoot, 'Dockerfile'), 'utf8')
+    const appService = compose.split('  app:\n')[1]!
+    const buildConfig = appService.split('    depends_on:')[0]!
+    const runtimeConfig = appService.split('    environment:\n')[1]!.split('    healthcheck:')[0]!
 
-    expect(compose).toContain('MOEURL_PUBLIC_BASE_URL: ${MOEURL_PUBLIC_BASE_URL:-}')
+    expect(buildConfig).toContain('MOEURL_PUBLIC_BASE_URL: ${MOEURL_PUBLIC_BASE_URL:-}')
+    expect(buildConfig).toContain('MOEURL_DISCOVERY_BASE_URL: ${MOEURL_DISCOVERY_BASE_URL:-}')
+    expect(runtimeConfig).toContain('MOEURL_PUBLIC_BASE_URL: ${MOEURL_PUBLIC_BASE_URL:-}')
+    expect(dockerfile).toContain('ARG MOEURL_PUBLIC_BASE_URL')
+    expect(dockerfile).toContain('ENV MOEURL_PUBLIC_BASE_URL=${MOEURL_PUBLIC_BASE_URL}')
+    expect(dockerfile).toContain('ARG MOEURL_DISCOVERY_BASE_URL')
+    expect(dockerfile).toContain('ENV MOEURL_DISCOVERY_BASE_URL=${MOEURL_DISCOVERY_BASE_URL}')
+    expect(runtimeConfig).not.toContain('MOEURL_DISCOVERY_BASE_URL')
     expect(compose).toContain('MOEURL_OIDC_ENCRYPTION_KEY: ${MOEURL_OIDC_ENCRYPTION_KEY:-}')
     expect(exampleEnv).toContain('MOEURL_PUBLIC_BASE_URL=')
     expect(exampleEnv).toContain('MOEURL_OIDC_ENCRYPTION_KEY=')

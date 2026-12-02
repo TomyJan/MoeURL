@@ -15,6 +15,8 @@ it('keeps admin-only selectors out of the homepage static import graph', { timeo
   const assets = outputs.filter((item): item is Extract<Output, { type: 'asset' }> => item.type === 'asset')
   const chunks = outputs.filter(item => item.type === 'chunk')
   const html = String(assets.find(item => item.fileName === 'index.html')?.source ?? '')
+  expect(html).toContain('<link rel="canonical" href="https://zi5.cc/" />')
+  expect(html).toContain('"@type":"WebSite","name":"MoeURL","url":"https://zi5.cc/","inLanguage":"zh-CN"')
   const initialStylesheets = new Set([...html.matchAll(/href="\/(assets\/[^"]+\.css)"/g)].map(match => match[1]!))
   const cssAssets = assets.filter(asset => asset.fileName.endsWith('.css'))
   const initialCss = cssAssets.filter(asset => initialStylesheets.has(asset.fileName)).map(asset => String(asset.source)).join('\n')

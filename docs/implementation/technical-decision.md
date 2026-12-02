@@ -1,5 +1,9 @@
 # 技术选型决策
 
+## 公开发现文件与索引边界（2026-12-02）
+
+沿用 Vite `public/` 原文件名复制能力和 Go 静态路由，构建前由 `web/scripts/generate-discovery-files.mjs` 确定性生成 `/robots.txt`、`/sitemap.xml` 与 `/llms.txt`；不新增运行依赖或请求链。正式 Origin 默认为 `https://zi5.cc/`，自托管构建可用独立 `MOEURL_DISCOVERY_BASE_URL` 覆盖，未设置时才复用 `MOEURL_PUBLIC_BASE_URL`，避免改变 OIDC 运行时成对配置语义。首页 canonical 与三份文件使用同一 Origin。sitemap 仅收录首页，私有客户端路由和运行时短链由 `X-Robots-Tag: noindex` 或索引边界排除；未知路径继续返回 404，不回退到 SPA HTML。
+
 ## v0.94.0 多组补充授权决策（实施中）
 
 保留 `app_user.group_id` 作为兼容主组，并以 migration `00051` 的 `app_user_group_membership` 表保存自定义补充组关系。新增 CAS 完整集合更新 API；真实变化以同一 PostgreSQL 事务推进用户 `updated_at`、替换关系、撤销 Session 并记录一条不含前后集合的审计，准确 no-op 不产生这些副作用。用户列表与 `auth/me` 增加稳定排序的补充组字段，同时保留主组 `group`。Task 1–2 的本地实现和验证边界见[v0.94 验收](v0.94.0-acceptance.md)；权限并集和域名语义仍由 Task 3 实施，登录态补充组字段不是最终授权来源。
