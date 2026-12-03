@@ -1,0 +1,26 @@
+# MoeURL
+
+> MoeURL is a modern, lightweight, self-hosted short-link service for controlled public access.
+
+Base URL: https://zi5.cc/
+
+## Public website
+
+- [Homepage](https://zi5.cc/): The stable public entry point for the short-link service.
+
+## Machine-readable entry points
+
+- [robots.txt](https://zi5.cc/robots.txt): Public crawling rules and sitemap location.
+- [sitemap.xml](https://zi5.cc/sitemap.xml): Stable public homepage eligible for indexing.
+
+## Project and documentation
+
+- [Source repository](https://github.com/TomyJan/MoeURL): Current source, development conventions, and release history.
+- [Project documentation](https://github.com/TomyJan/MoeURL/tree/master/docs): Product scope, technical decisions, and maintenance notes.
+
+## Scope and limits
+
+- Short-link destinations are runtime-generated; individual `/go/{slug}` URLs are not enumerated here or in the sitemap.
+- Login, profile, console, and administrative routes are account-scoped; setup is an installation flow. None are public index entries.
+- This file is a discovery aid, not an authorization policy or a guarantee of search ranking, model retrieval, or citation.
+- The existing allow-all crawler policy is preserved; named search and training controls are explicit and independent.
