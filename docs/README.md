@@ -1,10 +1,10 @@
 # MoeURL 文档中心
 
-## 当前开发（2026-11-28，v0.94.0）
+## 当前开发（2026-11-29，v0.94.0）
 
 [v0.93.0 自定义组批量成员迁移](product/scope-v0.93.0.md)已由 PR #424 正常 squash 合并为 `ca25239d377900f2c681006425e1b27ed96196f4`；tree `af4f2bcbe113b1980d46686344fbb2a03491303e`、唯一 parent `1863adae48237883ec1d4c26ec7323d167b88267` 经 GitHub 元数据与独立 fetch 核验。准确 head `bbc2ce576132bd7cf17b8ad42d9c3172f3d85783` 的 CodeRabbit source／covered SHA 一致，结论无 actionable comments；本地门禁、Playwright fallback 和限制见[验收](implementation/v0.93.0-acceptance.md)。whole-owned 归档为 30,743,854 bytes、SHA-256 `30B220F2D506EAD3016451BF6B8D12B499E9064EAF5320073F69A2A4C3A9FA87`，41 个成员逐项 hash／长度、离线 bundle 恢复及 `git fsck --full` 均已核验；feature 分支、远端分支、专属 worktree 和 PR attachment 已清理。未查 CI、不发布部署、不触碰 PR #240/#266/#267。
 
-当前 [v0.94.0 多组补充授权](product/scope-v0.94.0.md)已完成范围、技术设计和建造者检查。Task 1／2 已验证并合入；Task 3 权限 Resolver、账号／域名与短链 consumers 由 PR #431/#432/#433 合入，授权路径审计及 resolver-only domain SQL follow-up 由 PR #436 收口并合入 `b98de063c6f7ee2a945398b094d9e591126e9978`。PR #436 全仓 21 包本地门禁、vet 和 100.00% coverage 门槛通过，whole-owned 归档及离线恢复核验完成。Task 4 管理用户 UI 已通过重基后的本地验证及桌面／手机真实浏览器 3/3；准确 CodeRabbit review 和正常集成仍待 PR #435。详见[范围](product/scope-v0.94.0.md)、[技术设计](superpowers/specs/2026-11-26-v0.94.0-supplemental-user-groups-design.md)、[计划](superpowers/plans/2026-11-26-v0.94.0-supplemental-user-groups.md)、[任务](implementation/v0.94.0-tasks.md)和[验收](implementation/v0.94.0-acceptance.md)。目标 CI、标准构建及正式发布未验收，产品未正式发布。
+当前 [v0.94.0 多组补充授权](product/scope-v0.94.0.md)的 Task 1–4 已实现并完成记录的本地验证；PR #431/#432/#433/#436 后端切片及 PR #435 管理 UI 均已正常合并。PR #435 squash merge 为 `d6c02d41c1b451e98c4f1917655c529b87b335b0`，tree `5ed34eddb473d6f825ad48e4886e133a97e1085b`、唯一 parent `16f3ea8440357583f62c94f7bf3876525d37c206`，GitHub 签名验证为 valid。CodeRabbit 指出的验收证据 Minor 已在 `6482dbd9` 修正并关闭 thread；whole-owned ZIP 75 项（73 个 payload）逐项 hash／长度核验、离线 bundle 恢复与 `git fsck --full` 均通过。准确验证身份见[验收](implementation/v0.94.0-acceptance.md)。目标 CI、标准构建、正式发布与整版最终验收仍未完成。
 
 v0.93.0 文档入口：[范围](product/scope-v0.93.0.md)、[设计](superpowers/specs/2026-11-25-v0.93.0-custom-group-batch-design.md)、[实施计划](superpowers/plans/2026-11-25-v0.93.0-custom-group-batch-plan.md)及[验收](implementation/v0.93.0-acceptance.md)。
 
