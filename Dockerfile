@@ -43,7 +43,7 @@ RUN mkdir -p /tmp/goose-build \
     && CGO_ENABLED=0 go install github.com/pressly/goose/v3/cmd/goose \
     && rm -rf /tmp/goose-build
 
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /app
 RUN apk upgrade --no-cache \
     && apk add --no-cache ca-certificates \
