@@ -43,8 +43,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.0
       vuetify:
-        specifier: ^4.4.0
-        version: 4.4.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        specifier: ^4.4.1
+        version: 4.4.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -652,8 +652,8 @@ packages:
       '@vue/server-renderer':
         optional: true
 
-  '@vuetify/v0@1.4.0':
-    resolution: {integrity: sha512-Kwk1RAYkCY7r+30iFi+UtSRLkI75qF1uhmPPA33fcHHbafkXUWb+FV3RkASSAVb8ZusLkk2vY3ZqWPy0iaYADg==}
+  '@vuetify/v0@1.5.0':
+    resolution: {integrity: sha512-GVlMN06S42THo1Uf++0RTo7kpQ1CL2eUzBg2KlxItrVcU9wiRTgEFNVm6gxYYmBJd47ZoVsPsjTy98hLVkWDAw==}
     peerDependencies:
       '@adobe/leonardo-contrast-colors': '>=1.0.0'
       '@ant-design/colors': '>=7.0.0'
@@ -2000,8 +2000,8 @@ packages:
       typescript:
         optional: true
 
-  vuetify@4.4.0:
-    resolution: {integrity: sha512-t8xNtOfuvw0qONEiFwSx5PeS1xPkcJNo4DPfu0X7s9DTt/XIkN3Qtd1d1KFHTmziCmgcv2Dih12/guxf3neVzw==}
+  vuetify@4.4.1:
+    resolution: {integrity: sha512-V0Gx0oS1hs8vCGYZUzAVyc/nvWHBpAQ+J5EOENqjCjlYGlSOIkLj9evfvgusLDzxcQi13imjwIYOOZSqFvaRNA==}
     peerDependencies:
       typescript: '>=5.4'
       vite-plugin-vuetify: '>=2.1.0'
@@ -2652,7 +2652,7 @@ snapshots:
     optionalDependencies:
       '@vue/server-renderer': 3.5.48
 
-  '@vuetify/v0@1.4.0(@vue/devtools-api@8.2.1)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@vuetify/v0@1.5.0(@vue/devtools-api@8.2.1)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
@@ -3910,9 +3910,9 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  vuetify@4.4.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3)):
+  vuetify@4.4.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3)):
     dependencies:
-      '@vuetify/v0': 1.4.0(@vue/devtools-api@8.2.1)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+      '@vuetify/v0': 1.5.0(@vue/devtools-api@8.2.1)(vue-i18n@11.5.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
       typescript: 6.0.3
