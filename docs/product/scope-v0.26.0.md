@@ -2,7 +2,7 @@
 
 ## 目标与状态
 
-v0.26.0 已通过 [PR #224](https://github.com/TomyJan/MoeURL/pull/224) 合并为 `60b36fec2d063785a8c97855d5a6d38a950c4ad3`，最终候选 `0305c016` 的 [PR CI #40438886293](https://github.com/TomyJan/MoeURL/actions/runs/40438886293) 与合并提交的 [master CI #40444537045](https://github.com/TomyJan/MoeURL/actions/runs/40444537045) 各 9 项成功，实际 CodeRabbit 首审及最终增量覆盖最新变更，全部有效意见已处理；尚未正式发布。本地独立审查的两项 Important 经单修复波闭环，远端首审三项文档意见在 `0305c016` 最小修复并原线程解决；配额恢复后真实增量完成，无有效未决。原起点 `cafacf15` 与各阶段制品保留独立归属，完整证据见[验收](../implementation/v0.26.0-acceptance.md)。
+v0.26.0 已通过 [PR #224](https://github.com/TomyJans/MoeURL/pull/224) 合并为 `60b36fec2d063785a8c97855d5a6d38a950c4ad3`，最终候选 `0305c016` 的 [PR CI #40438886293](https://github.com/TomyJans/MoeURL/actions/runs/40438886293) 与合并提交的 [master CI #40444537045](https://github.com/TomyJans/MoeURL/actions/runs/40444537045) 各 9 项成功，实际 CodeRabbit 首审及最终增量覆盖最新变更，全部有效意见已处理；尚未正式发布。本地独立审查的两项 Important 经单修复波闭环，远端首审三项文档意见在 `0305c016` 最小修复并原线程解决；配额恢复后真实增量完成，无有效未决。原起点 `cafacf15` 与各阶段制品保留独立归属，完整证据见[验收](../implementation/v0.26.0-acceptance.md)。
 
 在个人设置中明确保存一个当前可用的短链域名，之后在其他浏览器登录时，创建面板优先选择该域名，减少重复选择。该偏好只决定界面初始选择，不新增域名授权，不改变既有创建 API 省略 `domainId` 使用全局默认的语义。
 

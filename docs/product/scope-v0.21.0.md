@@ -2,7 +2,7 @@
 
 ## 目标与状态
 
-本版补足原有「短链组织与交换」规划中的清单导出，2026-10-25 已通过 [PR #216](https://github.com/TomyJan/MoeURL/pull/216) 合并为 `dfc9a5a1`，尚未正式发布。最终候选 `1641e2a` 的[目标 CI](https://github.com/TomyJan/MoeURL/actions/runs/40132665857) 全部 9 项成功，审查意见已处理；开发基线 `2d23dcfd`、首轮 `5e3d713d` 与后续修复的证据独立保留于[验收](../implementation/v0.21.0-acceptance.md)。
+本版补足原有「短链组织与交换」规划中的清单导出，2026-10-25 已通过 [PR #216](https://github.com/TomyJans/MoeURL/pull/216) 合并为 `dfc9a5a1`，尚未正式发布。最终候选 `1641e2a` 的[目标 CI](https://github.com/TomyJans/MoeURL/actions/runs/40132665857) 全部 9 项成功，审查意见已处理；开发基线 `2d23dcfd`、首轮 `5e3d713d` 与后续修复的证据独立保留于[验收](../implementation/v0.21.0-acceptance.md)。
 
 | 能力与来源 | 现状与取舍 | 后端与数据库 | 前端与验证 | 风险 |
 | --- | --- | --- | --- | --- |

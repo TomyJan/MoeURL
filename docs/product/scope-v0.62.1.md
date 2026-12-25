@@ -1,6 +1,6 @@
 # v0.62.1 交付状态文档维护
 
-状态：文档本地核验通过，Task1 随准确候选及合同完成标准收尾，Task2 审查交付尚待。产品保持 0.62.0；基线为已完整交付的 [PR311](https://github.com/TomyJan/MoeURL/pull/311)，master `8a9bc9ec6fe770a759e388031fc8988d80fc157c`。
+状态：文档本地核验通过，Task1 随准确候选及合同完成标准收尾，Task2 审查交付尚待。产品保持 0.62.0；基线为已完整交付的 [PR311](https://github.com/TomyJans/MoeURL/pull/311)，master `8a9bc9ec6fe770a759e388031fc8988d80fc157c`。
 
 ## 现状与选择
 

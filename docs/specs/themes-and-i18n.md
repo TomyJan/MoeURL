@@ -2,7 +2,7 @@
 
 ## v0.34.0 站点强调色
 
-[站点强调色](2026-10-30-v0.34.0-site-accent-design.md)已实现并由 [PR #237](https://github.com/TomyJan/MoeURL/pull/237) 合并，尚未正式发布。管理员可显式保存 iris（鸢尾蓝）、ocean（海洋蓝）或 forest（森林绿）；保持现有两种模式、个人偏好、背景与语义色，不开放任意颜色编辑。默认仍为鸢尾蓝，交付及独立维护状态见[验收](../implementation/v0.34.0-acceptance.md)；下文偏好机制继续有效。
+[站点强调色](2026-10-30-v0.34.0-site-accent-design.md)已实现并由 [PR #237](https://github.com/TomyJans/MoeURL/pull/237) 合并，尚未正式发布。管理员可显式保存 iris（鸢尾蓝）、ocean（海洋蓝）或 forest（森林绿）；保持现有两种模式、个人偏好、背景与语义色，不开放任意颜色编辑。默认仍为鸢尾蓝，交付及独立维护状态见[验收](../implementation/v0.34.0-acceptance.md)；下文偏好机制继续有效。
 
 ## 多语言设计
 
@@ -116,7 +116,7 @@ v0.0.1 应实现响应式基础布局。
 
 ## 页脚配置
 
-自定义链接已按 [v0.35.0 有界范围](../product/scope-v0.35.0.md) 实现独立管理编辑器与公开导航：默认空、最多 5 项，label 纯文本与绝对 HTTP(S) URI，独立三 API／版本／当前权限／仅键名审计；保留既有 footerText 和固定署名。服务端不抓取目标；用户主动新窗口导航使用 noopener／noreferrer／no-referrer。严格 URL、输入和公开／管理异步规则以[正式规格](2026-10-30-v0.35.0-footer-links-design.md)为准。本地门禁和 Task1–3 已有证据，但 [PR #239](https://github.com/TomyJan/MoeURL/pull/239) 候选 CI 三项失败，当前窄修中，尚未合并或发布，不把本地验证视为目标 CI 通过。
+自定义链接已按 [v0.35.0 有界范围](../product/scope-v0.35.0.md) 实现独立管理编辑器与公开导航：默认空、最多 5 项，label 纯文本与绝对 HTTP(S) URI，独立三 API／版本／当前权限／仅键名审计；保留既有 footerText 和固定署名。服务端不抓取目标；用户主动新窗口导航使用 noopener／noreferrer／no-referrer。严格 URL、输入和公开／管理异步规则以[正式规格](2026-10-30-v0.35.0-footer-links-design.md)为准。本地门禁和 Task1–3 已有证据，但 [PR #239](https://github.com/TomyJans/MoeURL/pull/239) 候选 CI 三项失败，当前窄修中，尚未合并或发布，不把本地验证视为目标 CI 通过。
 
 页脚是系统主题配置的一部分，只允许管理员配置。
 

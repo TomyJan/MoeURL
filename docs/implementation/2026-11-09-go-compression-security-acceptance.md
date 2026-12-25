@@ -2,7 +2,7 @@
 
 ## 最终交付（2026-11-09）
 
-已通过 [PR279](https://github.com/TomyJan/MoeURL/pull/279) 正常 exact-head squash 合并为 master `636cefd6f4b38cec884f6658807044279728c0c3`。最新候选 `0ef695bbc57e9656c4b32846968949c8f8f57483` 已真实 kind=reviewed／source=covered，CodeRabbit check129115147206 completed/success；完整讨论3评论／0review／0thread、全部分页完整，无actionable请求及待处置问题，14项additional均LGTM。语言工具的量词提示仅为技术简写风格，不是新修复请求；本维护无延期Minor。
+已通过 [PR279](https://github.com/TomyJans/MoeURL/pull/279) 正常 exact-head squash 合并为 master `636cefd6f4b38cec884f6658807044279728c0c3`。最新候选 `0ef695bbc57e9656c4b32846968949c8f8f57483` 已真实 kind=reviewed／source=covered，CodeRabbit check129115147206 completed/success；完整讨论3评论／0review／0thread、全部分页完整，无actionable请求及待处置问题，14项additional均LGTM。语言工具的量词提示仅为技术简写风格，不是新修复请求；本维护无延期Minor。
 
 独立PR与commit API及正常fetch核实SHA、tree `37df23f4dad14079f3ff72a0dbb8333dc9428998`和唯一父 `ca0b12a26ba90c442ccb18f8d20c59a96aa69860`。Task1–3均标准完成；18条完整裁决、10个owned文件whole ZIP／extract／recovery逐hash核同，准确leaf可恢复迁出，siblings／branch／worktree保留。ZIP29557bytes，SHA256 `A4FEF386DC80C2969796751DE22C82C46B7F1B96C217110E26751990E8944F78`。原件保持私有边界，不公开本机环境raw。
 

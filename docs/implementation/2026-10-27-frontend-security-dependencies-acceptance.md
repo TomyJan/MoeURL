@@ -1,6 +1,6 @@
 # 前端开发依赖安全维护验收
 
-2026-10-27：从 `6933f94c` 开始的独立维护已通过 [PR #223](https://github.com/TomyJan/MoeURL/pull/223) 合并为 `cafacf1520e4ea59934af4c1339a56224c2fdcd0`。最终 `a9a53b98574ffb665ae64ce5dad4dace12939c11` 的 [PR CI #40415038034](https://github.com/TomyJan/MoeURL/actions/runs/40415038034) 与该新合并的 [master CI #40421454231](https://github.com/TomyJan/MoeURL/actions/runs/40421454231) 各 9 项成功，手机 E2E 失败已远端闭环。真实 CodeRabbit 首审 `7a64a01c` 与最终增量 `96713c38` 覆盖最终变更，无有效未解决意见；锁文件按既有过滤排除，不冒称机器人审读锁文件。独立本地全分支终审仍保持原 `6933f94c..472efc0f` 归属和零发现。本维护不新增业务版本，package 保持 0.25.0，尚未正式发布。
+2026-10-27：从 `6933f94c` 开始的独立维护已通过 [PR #223](https://github.com/TomyJans/MoeURL/pull/223) 合并为 `cafacf1520e4ea59934af4c1339a56224c2fdcd0`。最终 `a9a53b98574ffb665ae64ce5dad4dace12939c11` 的 [PR CI #40415038034](https://github.com/TomyJans/MoeURL/actions/runs/40415038034) 与该新合并的 [master CI #40421454231](https://github.com/TomyJans/MoeURL/actions/runs/40421454231) 各 9 项成功，手机 E2E 失败已远端闭环。真实 CodeRabbit 首审 `7a64a01c` 与最终增量 `96713c38` 覆盖最终变更，无有效未解决意见；锁文件按既有过滤排除，不冒称机器人审读锁文件。独立本地全分支终审仍保持原 `6933f94c..472efc0f` 归属和零发现。本维护不新增业务版本，package 保持 0.25.0，尚未正式发布。
 
 GitHub 4 条 development 公告及实际 `pnpm why` 已确认，分别为 Vitest mocker 5.0.0、magicast 路径的 source-map-js 1.2.1、Vue test-utils／js-beautify／config-chain 路径的 ini 1.3.4。生产可达性与开发依赖公告分开记录；现有 production 扫描不替代本轮新依赖镜像验证。
 
@@ -25,7 +25,7 @@ GitHub 4 条 development 公告及实际 `pnpm why` 已确认，分别为 Vitest
 
 ## 合并后 CI 的实际失败
 
-v0.25 实际合并提交 `6933f94c` 的后台 [CI #40406334592](https://github.com/TomyJan/MoeURL/actions/runs/40406334592) 为 8 成功／E2E 失败，不能用 PR 的 9 项成功替代。失败是新审计用例 390px 在下载后直接点菜单，成功 Toast 拦截指针；其他导出 E2E 先验证提示并通过可访问关闭按钮退出提示。修复 `2aabdccfd67bbd52a619eff759bce47e8921be01` 仅补 5 行相同用户流程的确定性同步，不使用 force click、固定休眠或调整超时，不改产品通知行为。旧 CI 失败是原始 RED，新真实定向及完整浏览器是修复后的 GREEN，不伪造产品实现前时序；远端恢复由本维护实际 PR #223／新合并 cafacf15 的独立9成功CI证明。原失败日志在上一版证据目录 `pr222-master-ci-failed.log`。
+v0.25 实际合并提交 `6933f94c` 的后台 [CI #40406334592](https://github.com/TomyJans/MoeURL/actions/runs/40406334592) 为 8 成功／E2E 失败，不能用 PR 的 9 项成功替代。失败是新审计用例 390px 在下载后直接点菜单，成功 Toast 拦截指针；其他导出 E2E 先验证提示并通过可访问关闭按钮退出提示。修复 `2aabdccfd67bbd52a619eff759bce47e8921be01` 仅补 5 行相同用户流程的确定性同步，不使用 force click、固定休眠或调整超时，不改产品通知行为。旧 CI 失败是原始 RED，新真实定向及完整浏览器是修复后的 GREEN，不伪造产品实现前时序；远端恢复由本维护实际 PR #223／新合并 cafacf15 的独立9成功CI证明。原失败日志在上一版证据目录 `pr222-master-ci-failed.log`。
 
 ## 新浏览器与精确制品
 

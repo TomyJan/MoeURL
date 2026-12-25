@@ -2,7 +2,7 @@
 
 ## 前端检查资源边界
 
-Vitest 将 worker 上限固定为 2，保持测试隔离和真实二维码编码断言，避免大量 jsdom 实例并发争用共享运行机资源。默认测试与覆盖率命令使用同一配置，不通过提高等待时间或降低覆盖率阈值绕过失败。公开发现文件继续使用既有生成器，并以回归测试防止已提交产物漂移；仓库迁移仅更新远端和用户可见源码链接，不扩大为 Go module 重命名。
+Vitest 将 worker 上限固定为 2，保持测试隔离和真实二维码编码断言，避免大量 jsdom 实例并发争用共享运行机资源。默认测试与覆盖率命令使用同一配置，不通过提高等待时间或降低覆盖率阈值绕过失败。公开发现文件继续使用既有生成器，并以回归测试防止已提交产物漂移；仓库迁移更新远端和用户可见源码链接，包含历史验收文档中的仓库 URL，但不改变原证据标识、本机归档路径或 Go module 身份。
 
 ## 公开发现文件与索引边界（2026-12-02）
 
@@ -122,7 +122,7 @@ PR345／v0.75.1 已完成真实审查、正常合并及恢复归档；当前按[
 
 ## 当前维护（2026-11-14，v0.70.1）
 
-[目标 CIDR 黑名单](../product/scope-v0.70.0.md)已通过 [PR336](https://github.com/TomyJan/MoeURL/pull/336) 完整交付：最终候选 `28cc2a5e` 真实 CodeRabbit，正常 squash master `247672d1681d9bab269751f1d5e5cc4652025e6d`；独立 API／fetch 核相同 tree 与唯一父。四个标准任务、23 条裁决和 12 份工作记录的可恢复归档完成。
+[目标 CIDR 黑名单](../product/scope-v0.70.0.md)已通过 [PR336](https://github.com/TomyJans/MoeURL/pull/336) 完整交付：最终候选 `28cc2a5e` 真实 CodeRabbit，正常 squash master `247672d1681d9bab269751f1d5e5cc4652025e6d`；独立 API／fetch 核相同 tree 与唯一父。四个标准任务、23 条裁决和 12 份工作记录的可恢复归档完成。
 
 原 Go 4730 项、前端 5649 项与准确 clean `85d8b226` 产品保持原执行归属：smoke、所选扫描和 25 项受影响浏览器单次通过，ROOT 查看 16 张原图、88 张全 hash，详见[验收](v0.70.0-acceptance.md)。产品仍为 0.70.0。[当前 v0.70.1 维护](../product/scope-v0.70.1.md)只修正状态文档和延期文字，自身本地核验、真实审查和交付另行记录；不查 CI、不发布部署。
 
@@ -180,7 +180,7 @@ PR314 已完整交付为 master `b98bd1cbdbecaed7f30fd91bab7b5324d4463801`。当
 
 ## 当前维护（2026-11-12，v0.62.1）
 
-[PR311](https://github.com/TomyJan/MoeURL/pull/311) 已完整交付：最终候选 `00422ad` 真实 CodeRabbit、master `8a9bc9ec6fe770a759e388031fc8988d80fc157c` 独立核验、三个标准任务／16 条裁决／11 份文件恢复归档完成。二维码 margin 固定 4／8、同轮快照和最小相对 epsilon 方案不变。浏览器原 311／313、后继 29 个受影响场景加 setup 去重覆盖 313 个身份，16 张原图及原失败保留，不冒单次全绿。当前[文档维护](../product/scope-v0.62.1.md)拆清执行清理、source 恢复和最终归档，以减少误读和重复操作；无产品变化，自身审查交付尚待。下方为历史检查点。
+[PR311](https://github.com/TomyJans/MoeURL/pull/311) 已完整交付：最终候选 `00422ad` 真实 CodeRabbit、master `8a9bc9ec6fe770a759e388031fc8988d80fc157c` 独立核验、三个标准任务／16 条裁决／11 份文件恢复归档完成。二维码 margin 固定 4／8、同轮快照和最小相对 epsilon 方案不变。浏览器原 311／313、后继 29 个受影响场景加 setup 去重覆盖 313 个身份，16 张原图及原失败保留，不冒单次全绿。当前[文档维护](../product/scope-v0.62.1.md)拆清执行清理、source 恢复和最终归档，以减少误读和重复操作；无产品变化，自身审查交付尚待。下方为历史检查点。
 
 ## 当前维护（2026-11-12，v0.61.3）
 
@@ -230,41 +230,41 @@ PR299／v0.56.2 已完整交付，master `8ee773125b0e0af27b875b081c05416ca9d3b6
 
 ## 当前进展（2026-11-09）
 
-[v0.53.2](../product/scope-v0.53.2.md) 已通过 [PR289](https://github.com/TomyJan/MoeURL/pull/289) 完整交付，master `ef47a7ba33cc405b96c3058d5183b26d849b7571`。3732 项前端／四 100%、types／lint／build、唯一独立终审、最新 head 真实 CodeRabbit、正常合并独立核验、标准任务及可恢复归档完成。完整浏览器原 241 成功／4 项 fixture 失败，同产品补验四项及初始化 1 项通过，非单次 245 绿；12 张原图和 label 动画已核，旧超时根因未证明。
+[v0.53.2](../product/scope-v0.53.2.md) 已通过 [PR289](https://github.com/TomyJans/MoeURL/pull/289) 完整交付，master `ef47a7ba33cc405b96c3058d5183b26d849b7571`。3732 项前端／四 100%、types／lint／build、唯一独立终审、最新 head 真实 CodeRabbit、正常合并独立核验、标准任务及可恢复归档完成。完整浏览器原 241 成功／4 项 fixture 失败，同产品补验四项及初始化 1 项通过，非单次 245 绿；12 张原图和 label 动画已核，旧超时根因未证明。
 
-[v0.54.0](../product/scope-v0.54.0.md) 已通过 [PR290](https://github.com/TomyJan/MoeURL/pull/290) 完整交付，master `13749bc82b04b55d8802f626c3857fb5103a6179`。最终 f4e9ee7 真实 CodeRabbit、有效意见处置、正常合并独立 API／fetch／tree／唯一父核验、标准 Task1–4、20 条裁决和 13 文件可恢复归档均完成。完整 3813 项前端／四 100%、准确产品 251 个唯一浏览器场景的分区组合及 75 张原图保留原执行身份；最终测试小修有独立输入证明和定向验证，不冒新产品执行。
+[v0.54.0](../product/scope-v0.54.0.md) 已通过 [PR290](https://github.com/TomyJans/MoeURL/pull/290) 完整交付，master `13749bc82b04b55d8802f626c3857fb5103a6179`。最终 f4e9ee7 真实 CodeRabbit、有效意见处置、正常合并独立 API／fetch／tree／唯一父核验、标准 Task1–4、20 条裁决和 13 文件可恢复归档均完成。完整 3813 项前端／四 100%、准确产品 251 个唯一浏览器场景的分区组合及 75 张原图保留原执行身份；最终测试小修有独立输入证明和定向验证，不冒新产品执行。
 
-[v0.54.1 测试隔离维护](../product/scope-v0.54.1.md) 已通过 [PR291](https://github.com/TomyJan/MoeURL/pull/291) 完整交付，master `f1431100332587058e8e6f248a4d2cdaa8830185`。精确 c7cbfbd1 真实 CodeRabbit、正常合并独立 API／fetch／tree／唯一父核验、标准 Task1–2、11 条完整裁决及 9 文件可恢复归档完成；产品仍为 0.54.0，未改产品、依赖或迁移，原本地执行保持准确身份。
+[v0.54.1 测试隔离维护](../product/scope-v0.54.1.md) 已通过 [PR291](https://github.com/TomyJans/MoeURL/pull/291) 完整交付，master `f1431100332587058e8e6f248a4d2cdaa8830185`。精确 c7cbfbd1 真实 CodeRabbit、正常合并独立 API／fetch／tree／唯一父核验、标准 Task1–2、11 条完整裁决及 9 文件可恢复归档完成；产品仍为 0.54.0，未改产品、依赖或迁移，原本地执行保持准确身份。
 
-[v0.55.0 CSV 标题与标签导入](../product/scope-v0.55.0.md) 已通过 [PR292](https://github.com/TomyJan/MoeURL/pull/292) 完整交付，master `4b6f24bf7ff6d8b1f5d69f57b01871c76ece32b7`。准确转移、标准 Task1–4、0.55.0 产品／完整 257 项浏览器／52 张原图及唯一独立终审完成；最终 8d8e059 真实 CodeRabbit、正常合并独立 API／fetch／tree／唯一父、34 条裁决及 13 文件可恢复归档已核准。原执行身份不变，两项 Minor 原版明确延期，不冒原 PR 已修；不查或冒称 GitHub CI，未发布部署。
+[v0.55.0 CSV 标题与标签导入](../product/scope-v0.55.0.md) 已通过 [PR292](https://github.com/TomyJans/MoeURL/pull/292) 完整交付，master `4b6f24bf7ff6d8b1f5d69f57b01871c76ece32b7`。准确转移、标准 Task1–4、0.55.0 产品／完整 257 项浏览器／52 张原图及唯一独立终审完成；最终 8d8e059 真实 CodeRabbit、正常合并独立 API／fetch／tree／唯一父、34 条裁决及 13 文件可恢复归档已核准。原执行身份不变，两项 Minor 原版明确延期，不冒原 PR 已修；不查或冒称 GitHub CI，未发布部署。
 
-[v0.55.1 CSV 字节边界测试维护](../product/scope-v0.55.1.md) 已通过 [PR293](https://github.com/TomyJan/MoeURL/pull/293) 完整交付，master `cc7d03760b1d7ca78943593fe754f68ad056fad5`。六项边界、3883 项／四 100%、五种有效故障变体及 66 项配置上下文保留原执行身份；最终 2800df63 真实 CodeRabbit、正常合并独立 API／fetch／tree／唯一父核验、标准 Task1–2、11 条完整裁决和 9 文件可恢复归档完成。CR-M1 旧验收开头状态句在原 PR 明确延期，本版接续修正，不倒填历史。
+[v0.55.1 CSV 字节边界测试维护](../product/scope-v0.55.1.md) 已通过 [PR293](https://github.com/TomyJans/MoeURL/pull/293) 完整交付，master `cc7d03760b1d7ca78943593fe754f68ad056fad5`。六项边界、3883 项／四 100%、五种有效故障变体及 66 项配置上下文保留原执行身份；最终 2800df63 真实 CodeRabbit、正常合并独立 API／fetch／tree／唯一父核验、标准 Task1–2、11 条完整裁决和 9 文件可恢复归档完成。CR-M1 旧验收开头状态句在原 PR 明确延期，本版接续修正，不倒填历史。
 
 [v0.56.0 CSV 自定义短码导入](../product/scope-v0.56.0.md) 已通过 PR294 完整交付，master `35b5b2bd703a87492c1185061c81fa526cfe94f4`；标准任务、准确产品与完整 263 项浏览器／66 张原图、唯一终审、最终真实 CodeRabbit、正常合并独立核验与可恢复归档完成。原执行身份保留，延期提示由 [v0.56.1](../product/scope-v0.56.1.md) 接续，不倒填原 PR。不查 CI，不发布部署。
 
-v0.52.1 已通过 [PR281](https://github.com/TomyJan/MoeURL/pull/281) 完整交付，master `82355d63e2b7111912ac2d5eb6b067a3e1c14b5a`。最新 ca1 真实 CodeRabbit 覆盖、有效问题闭环、正常合并独立 API／fetch／SHA／tree／唯一父核验、标准 Task1–3 及 20 条裁决／11 文件可恢复归档完成。完整 3642 项前端／四项 100%、228 项浏览器和 28 张原图保持原执行身份，后继测试增量另有验证，见[验收](v0.52.1-acceptance.md)。不等待或冒称 GitHub CI，未发布部署。
+v0.52.1 已通过 [PR281](https://github.com/TomyJans/MoeURL/pull/281) 完整交付，master `82355d63e2b7111912ac2d5eb6b067a3e1c14b5a`。最新 ca1 真实 CodeRabbit 覆盖、有效问题闭环、正常合并独立 API／fetch／SHA／tree／唯一父核验、标准 Task1–3 及 20 条裁决／11 文件可恢复归档完成。完整 3642 项前端／四项 100%、228 项浏览器和 28 张原图保持原执行身份，后继测试增量另有验证，见[验收](v0.52.1-acceptance.md)。不等待或冒称 GitHub CI，未发布部署。
 
-[v0.52.0 批量追加内部备注](../product/scope-v0.52.0.md)已由[PR280](https://github.com/TomyJan/MoeURL/pull/280)正常合并为 master `22373699819e3f2514d023bb6f257fd703404e04`。最新e35真实CodeRabbit覆盖、有效工具提示处置、独立API/fetch/tree/唯一父、标准Task1–4及26条裁决／13文件whole-owned可恢复归档均完成。原3637项前端／四100、完整224项浏览器／16张原图及产品证据保持准确执行归属，两Minor在原版延期，本维护接续处理；见[验收](v0.52.0-acceptance.md)。不等待或冒称CI，未发布部署。
+[v0.52.0 批量追加内部备注](../product/scope-v0.52.0.md)已由[PR280](https://github.com/TomyJans/MoeURL/pull/280)正常合并为 master `22373699819e3f2514d023bb6f257fd703404e04`。最新e35真实CodeRabbit覆盖、有效工具提示处置、独立API/fetch/tree/唯一父、标准Task1–4及26条裁决／13文件whole-owned可恢复归档均完成。原3637项前端／四100、完整224项浏览器／16张原图及产品证据保持准确执行归属，两Minor在原版延期，本维护接续处理；见[验收](v0.52.0-acceptance.md)。不等待或冒称CI，未发布部署。
 
-Go 压缩依赖安全维护已通过 [PR279](https://github.com/TomyJan/MoeURL/pull/279) 完整交付，master `636cefd6f4b38cec884f6658807044279728c0c3`；准确本地验证、最新0ef695b真实CodeRabbit覆盖、正常合并及独立API/fetch/tree/唯一父、三个标准任务和18条裁决／10文件可恢复归档均完成，见[维护验收](2026-11-09-go-compression-security-acceptance.md)。保留原执行身份、required-only与仅回退第35项的迁移边界；不等待或伪称GitHub CI，未发布部署。完整raw为本机私有原件，新克隆不含原件。
+Go 压缩依赖安全维护已通过 [PR279](https://github.com/TomyJans/MoeURL/pull/279) 完整交付，master `636cefd6f4b38cec884f6658807044279728c0c3`；准确本地验证、最新0ef695b真实CodeRabbit覆盖、正常合并及独立API/fetch/tree/唯一父、三个标准任务和18条裁决／10文件可恢复归档均完成，见[维护验收](2026-11-09-go-compression-security-acceptance.md)。保留原执行身份、required-only与仅回退第35项的迁移边界；不等待或伪称GitHub CI，未发布部署。完整raw为本机私有原件，新克隆不含原件。
 
-v0.51.1 已由 [PR278](https://github.com/TomyJan/MoeURL/pull/278) 正常合并为 ca0b12a26ba90c442ccb18f8d20c59a96aa69860；3509 项前端／四 100%、220 项标准浏览器及准确产品验证、最终85b真实CodeRabbit覆盖、有效问题处置、三个标准任务、46 条裁决和可恢复归档均完成，见[前版验收](v0.51.1-acceptance.md)。原两项文档 Minor 在本次维护落实访问边界和明确状态，不倒填为原 PR 修复。v0.51.0 合并事实、旧 CI 失败及原件缺失／归档缺口仍保留。不等待或伪称 CI 通过，未发布部署，下方旧阶段保持历史归属。
+v0.51.1 已由 [PR278](https://github.com/TomyJans/MoeURL/pull/278) 正常合并为 ca0b12a26ba90c442ccb18f8d20c59a96aa69860；3509 项前端／四 100%、220 项标准浏览器及准确产品验证、最终85b真实CodeRabbit覆盖、有效问题处置、三个标准任务、46 条裁决和可恢复归档均完成，见[前版验收](v0.51.1-acceptance.md)。原两项文档 Minor 在本次维护落实访问边界和明确状态，不倒填为原 PR 修复。v0.51.0 合并事实、旧 CI 失败及原件缺失／归档缺口仍保留。不等待或伪称 CI 通过，未发布部署，下方旧阶段保持历史归属。
 
 ## 当前进展（2026-11-05）
 
-v0.49.2 已通过 [PR268](https://github.com/TomyJan/MoeURL/pull/268) 完整交付，master `8d72dda0696d139194ebea6aaeb24605abbe8607`；最新真实审查覆盖、候选41890239146和master41894181402各九CI／完整日志、标准Task1–3、17条裁决及可恢复归档全部完成。未发布部署，详见[前版验收](v0.49.2-acceptance.md)。
+v0.49.2 已通过 [PR268](https://github.com/TomyJans/MoeURL/pull/268) 完整交付，master `8d72dda0696d139194ebea6aaeb24605abbe8607`；最新真实审查覆盖、候选41890239146和master41894181402各九CI／完整日志、标准Task1–3、17条裁决及可恢复归档全部完成。未发布部署，详见[前版验收](v0.49.2-acceptance.md)。
 
-v0.49.3 已通过 [PR269](https://github.com/TomyJan/MoeURL/pull/269) 完整交付，master `4b5d4dc4db6d14a430cdc3cdf7238f3d9516da77`。最新真实审查、候选41919580747与master41924031590各九CI及完整日志、标准Task1–3、23条裁决报告和可恢复归档全部完成；未发布部署，见[验收](v0.49.3-acceptance.md)。
+v0.49.3 已通过 [PR269](https://github.com/TomyJans/MoeURL/pull/269) 完整交付，master `4b5d4dc4db6d14a430cdc3cdf7238f3d9516da77`。最新真实审查、候选41919580747与master41924031590各九CI及完整日志、标准Task1–3、23条裁决报告和可恢复归档全部完成；未发布部署，见[验收](v0.49.3-acceptance.md)。
 
-v0.50.0 批量替换内部备注已通过 [PR270](https://github.com/TomyJan/MoeURL/pull/270) 完整交付，master `7ede77d48ff086209fd6d043a77000105d7c4870`。最新真实审查、候选41943898011及master41947207982各九 CI／完整日志、标准 Task1–4、22 条裁决和可恢复归档均完成；当前页 1–100 条、完整双 CAS、原子字段名审计及草稿代际隔离不变。首轮旧域名场景 211/212 失败根因未确认，保持原[验收](v0.50.0-acceptance.md)归属；未发布部署。
+v0.50.0 批量替换内部备注已通过 [PR270](https://github.com/TomyJans/MoeURL/pull/270) 完整交付，master `7ede77d48ff086209fd6d043a77000105d7c4870`。最新真实审查、候选41943898011及master41947207982各九 CI／完整日志、标准 Task1–4、22 条裁决和可恢复归档均完成；当前页 1–100 条、完整双 CAS、原子字段名审计及草稿代际隔离不变。首轮旧域名场景 211/212 失败根因未确认，保持原[验收](v0.50.0-acceptance.md)归属；未发布部署。
 
-v0.50.1 已通过 [PR271](https://github.com/TomyJan/MoeURL/pull/271) 完整交付，master `9bcf97bfafe3fd5e1747f692dea8ce2decbb6f53`；最新真实审查、[候选九项 CI](https://github.com/TomyJan/MoeURL/actions/runs/41956791078)和 [master 自身九项 CI](https://github.com/TomyJan/MoeURL/actions/runs/41959310355)及完整日志、三个标准任务、21 条裁决与可恢复归档均完成，未发布部署，见[验收](v0.50.1-acceptance.md)。旧单元超时与前版浏览器失败根因未确认。
+v0.50.1 已通过 [PR271](https://github.com/TomyJans/MoeURL/pull/271) 完整交付，master `9bcf97bfafe3fd5e1747f692dea8ce2decbb6f53`；最新真实审查、[候选九项 CI](https://github.com/TomyJans/MoeURL/actions/runs/41956791078)和 [master 自身九项 CI](https://github.com/TomyJans/MoeURL/actions/runs/41959310355)及完整日志、三个标准任务、21 条裁决与可恢复归档均完成，未发布部署，见[验收](v0.50.1-acceptance.md)。旧单元超时与前版浏览器失败根因未确认。
 
 当前推进 [v0.51.0 当前选择标签重命名](../product/scope-v0.51.0.md)：两个独立 POST、原子权限／主版本检查和固定预览确认；Task1–2 标准完成。终审目录刷新 Important 已真实 RED→GREEN 修复，完整 3501 项前端／四项 100%、types／lint／隔离双构建，以及 clean f32a81b 的 216 项浏览器／73 张相关原图和精确产品均通过；一项保存进度 Minor 延期，本地归档与远端交付仍待，见[验收](v0.51.0-acceptance.md)和[计划](v0.51.0-plan.md)。基线包含外部合入的 vue-query5.105.1／vue-i18n11.4.17，独立验证，不借前版前端结果。下方旧阶段按历史归属保留。
 
 [v0.49.2 空通知区域设计](../specs/2026-11-04-v0.49.2-empty-toast-gap-design.md)已实现实际无 toast DOM 的 modal wrapper 绝对定位、零尺寸并脱离 flex／grid 流；有退出节点继续原布局，下一消息恢复 30dvh。保留单一 Toaster、队列、六秒／五条、焦点和原生滚动，不隐藏或卸载 live region、不改父 gap；3253 项前端、203 项完整浏览器／73 张原图、精确产品和唯一独立终审已完成，远端交付仍待，见[验收](v0.49.2-acceptance.md)。无 API、schema、权限、依赖或生成物变化。
 
-v0.49.1 已通过 [PR265](https://github.com/TomyJan/MoeURL/pull/265) 完整交付，master `81591816c6cde10c78a9f386fcec1ffc8513bc70`；候选最新真实审查覆盖、候选和 master 各九 CI／完整日志、标准 Task1–3、22 条完整裁决及可恢复归档均完成。F1 空 wrapper 间距、M5／M9 和页面鼠标入口边界按原范围保留，未发布部署。前版运行身份与全部原始失败保持[验收](v0.49.1-acceptance.md)归属。
+v0.49.1 已通过 [PR265](https://github.com/TomyJans/MoeURL/pull/265) 完整交付，master `81591816c6cde10c78a9f386fcec1ffc8513bc70`；候选最新真实审查覆盖、候选和 master 各九 CI／完整日志、标准 Task1–3、22 条完整裁决及可恢复归档均完成。F1 空 wrapper 间距、M5／M9 和页面鼠标入口边界按原范围保留，未发布部署。前版运行身份与全部原始失败保持[验收](v0.49.1-acceptance.md)归属。
 
 [v0.49.0 批量清空内部备注](../specs/2026-11-04-v0.49.0-batch-note-clear-design.md)采用四个固定 POST、当前页 1–100 条、64 KiB／五秒限制、完整纳秒双版本、全批事务及既有字段名审计。PR264 已完整交付，候选／master 各自九 CI、最新真实审查、标准 Task1–4 和可恢复归档完成；原执行身份及失败保留，无新依赖、权限或 migration，见[验收](v0.49.0-acceptance.md)。
 
@@ -282,7 +282,7 @@ v0.49.1 已通过 [PR265](https://github.com/TomyJan/MoeURL/pull/265) 完整交�
 
 当前 [v0.43.1 备注版本边界](../product/scope-v0.43.1.md)已实现，真实 HTTP／客户端回归及完整本地门禁通过，前端 2940 项与四项 100% 覆盖率通过；clean61e938d 的完整 173 项浏览器、18 张原图及精确产品检查通过，Task1 标准完成；唯一独立终审无发现；本地归档与 Task2 标准完成，Task3 已启动，远端交付尚待，见[验收](v0.43.1-acceptance.md)。不改数据库、权限、依赖或其他资源解析器。
 
-v0.43.0 已完整交付：[PR254](https://github.com/TomyJan/MoeURL/pull/254)最终候选 fbe0fae 真实审查及有效问题闭环，[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41562059864)与合并 master646656 的[自身九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41567605713)均通过，完整原日志分别核至 EOF。标准 Task1–4、25 条完整裁决报告及全 owned ZIP／解压核验、准确 leaf 可恢复迁出完成。M2 已解决，最终仅延期 M1，本补丁接续处理；未发布部署，见[验收](v0.43.0-acceptance.md)。下方旧阶段叙述保留历史归属。
+v0.43.0 已完整交付：[PR254](https://github.com/TomyJans/MoeURL/pull/254)最终候选 fbe0fae 真实审查及有效问题闭环，[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41562059864)与合并 master646656 的[自身九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41567605713)均通过，完整原日志分别核至 EOF。标准 Task1–4、25 条完整裁决报告及全 owned ZIP／解压核验、准确 leaf 可恢复迁出完成。M2 已解决，最终仅延期 M1，本补丁接续处理；未发布部署，见[验收](v0.43.0-acceptance.md)。下方旧阶段叙述保留历史归属。
 
 ## v0.43.0 备注版本隔离决策
 
@@ -290,19 +290,19 @@ v0.43.0 已完整交付：[PR254](https://github.com/TomyJan/MoeURL/pull/254)最
 
 当前 [v0.43.0 短链内部备注](../product/scope-v0.43.0.md)本地实现、171 项浏览器、16 张原图、精确产品与唯一独立终审完成，两项 Minor 延后；远端交付尚待；旧 metadata／公开访问／CSV 不增加备注。见[验收](v0.43.0-acceptance.md)。
 
-v0.42.0 已完整交付：[PR253](https://github.com/TomyJan/MoeURL/pull/253)最终候选2eab6cd真实审查和有效意见闭环，[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41528785613)与合并master a680b224的[自身九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41533004155)均成功，完整原日志分别核至 EOF。标准 Task1–4、25条完整裁决报告、新 whole-owned ZIP／解压全集核与准确leaf可恢复迁出完成，无延期Minor。未发布部署，见[验收](v0.42.0-acceptance.md)。下方旧阶段叙述保持历史归属。
+v0.42.0 已完整交付：[PR253](https://github.com/TomyJans/MoeURL/pull/253)最终候选2eab6cd真实审查和有效意见闭环，[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41528785613)与合并master a680b224的[自身九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41533004155)均成功，完整原日志分别核至 EOF。标准 Task1–4、25条完整裁决报告、新 whole-owned ZIP／解压全集核与准确leaf可恢复迁出完成，无延期Minor。未发布部署，见[验收](v0.42.0-acceptance.md)。下方旧阶段叙述保持历史归属。
 
-v0.41.0／[PR249](https://github.com/TomyJan/MoeURL/pull/249)已完整交付：最终候选6829ba3真实审查和有效意见闭环，[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41496993103)与合并master9a71bea的[自身九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41505792542)均成功，完整日志分别核至 EOF；标准 Task1–4、32 条完整裁决、新 whole-owned ZIP／解压全集核与准确 leaf 可恢复迁出完成，无延期 Minor。未发布部署；见[验收](v0.41.0-acceptance.md)。下方旧阶段文字保留历史归属，不代表当前仍待交付。
+v0.41.0／[PR249](https://github.com/TomyJans/MoeURL/pull/249)已完整交付：最终候选6829ba3真实审查和有效意见闭环，[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41496993103)与合并master9a71bea的[自身九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41505792542)均成功，完整日志分别核至 EOF；标准 Task1–4、32 条完整裁决、新 whole-owned ZIP／解压全集核与准确 leaf 可恢复迁出完成，无延期 Minor。未发布部署；见[验收](v0.41.0-acceptance.md)。下方旧阶段文字保留历史归属，不代表当前仍待交付。
 
-v0.40.1／[PR248](https://github.com/TomyJan/MoeURL/pull/248)已完整交付：最终 c43e600 真实审查及有效问题闭环，[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41423729705)与 master 00c893ff 的[自身九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41430855520)全部成功，完整 raw 到 EOF；标准 Task1–4、全部 20 条裁决及可恢复归档完成，无延期 Minor，未发布部署。详见[验收](v0.40.1-acceptance.md)，下方旧阶段保持历史归属。
+v0.40.1／[PR248](https://github.com/TomyJans/MoeURL/pull/248)已完整交付：最终 c43e600 真实审查及有效问题闭环，[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41423729705)与 master 00c893ff 的[自身九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41430855520)全部成功，完整 raw 到 EOF；标准 Task1–4、全部 20 条裁决及可恢复归档完成，无延期 Minor，未发布部署。详见[验收](v0.40.1-acceptance.md)，下方旧阶段保持历史归属。
 
 当前 [v0.40.1 CSV 格式帮助与模板](../product/scope-v0.40.1.md)已实现可折叠中英示例和固定公开模板下载。真实页面行为 RED→GREEN，78 项边界补验、完整 2690 项前端测试／四项 100%、types／lint／隔离 build 通过；下载不改草稿或文件读取，不改解析器、API、数据库、权限或依赖。clean9b14027的完整159项浏览器、精确产品及正常数据库更新的所选HIGH／CRITICAL扫描通过，原图已逐张阅读；唯一终审bc53c75无代码阻断，Task3文档与归档收尾后进入远端交付。候选自身审查／九CI、master及最终归档仍待，见[验收](v0.40.1-acceptance.md)。
 
-v0.40.0 已完整交付：[PR247](https://github.com/TomyJan/MoeURL/pull/247) 最新候选 `e2fee88036ab9637c455bbdccc56d1d3c00bfee5` 的真实审查与全部有效意见闭环；[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41401442214) 和合并 master `b4879c0ffd1e7a2048a68479d3fd487227f0926d` 的[自身九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41408228013) 均成功，完整日志分别核至 EOF。标准 Task1–4、全部 26 条裁决报告、新 whole-owned ZIP／解压全集核与准确 leaf 可恢复迁出完成，格式示例 M1 当时延期；未发布部署。见[验收](v0.40.0-acceptance.md)，下方旧阶段文字保留历史归属。
+v0.40.0 已完整交付：[PR247](https://github.com/TomyJans/MoeURL/pull/247) 最新候选 `e2fee88036ab9637c455bbdccc56d1d3c00bfee5` 的真实审查与全部有效意见闭环；[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41401442214) 和合并 master `b4879c0ffd1e7a2048a68479d3fd487227f0926d` 的[自身九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41408228013) 均成功，完整日志分别核至 EOF。标准 Task1–4、全部 26 条裁决报告、新 whole-owned ZIP／解压全集核与准确 leaf 可恢复迁出完成，格式示例 M1 当时延期；未发布部署。见[验收](v0.40.0-acceptance.md)，下方旧阶段文字保留历史归属。
 
-v0.39.0 已完整交付：[PR246](https://github.com/TomyJan/MoeURL/pull/246) 最终候选 `647b013fa1b04f4eb874ceb32d8df97f375c072e` 的真实审查与全部有效意见闭环；[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41367196539) 和合并 master `7bf680b3a487e2ad364589b79d325de15cb9e1bd` 的[九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41371662994) 均成功。master 原 8 项成功，运行器失联的 E2E 单独恢复后 149 项通过；完整成功日志为保留原件的可重建组合，内容核验至 EOF，未冒九项重跑。标准 Task1–4、30 条完整裁决报告、新 whole-owned ZIP／解压全集核与准确 leaf 可恢复迁出均完成，未发布或部署。下方旧阶段保留历史归属。
+v0.39.0 已完整交付：[PR246](https://github.com/TomyJans/MoeURL/pull/246) 最终候选 `647b013fa1b04f4eb874ceb32d8df97f375c072e` 的真实审查与全部有效意见闭环；[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41367196539) 和合并 master `7bf680b3a487e2ad364589b79d325de15cb9e1bd` 的[九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41371662994) 均成功。master 原 8 项成功，运行器失联的 E2E 单独恢复后 149 项通过；完整成功日志为保留原件的可重建组合，内容核验至 EOF，未冒九项重跑。标准 Task1–4、30 条完整裁决报告、新 whole-owned ZIP／解压全集核与准确 leaf 可恢复迁出均完成，未发布或部署。下方旧阶段保留历史归属。
 
-v0.38.0 已完成交付：[PR245](https://github.com/TomyJan/MoeURL/pull/245) 最终候选 b2d19823c70a59d479bbc8d452f97c174c32bb1d 的真实审查／有效意见已闭环，[候选九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41340395109) 与合并 master07d4f6c3af23c4f50cd94021d2af13fe0a889c87 的[九 CI](https://github.com/TomyJan/MoeURL/actions/runs/41344911045) 均成功，完整日志分别核读至 EOF。标准 Task1–4、完整 41 条裁决报告与 whole-owned ZIP／解压全集核、准确 leaf 可恢复迁出完成；未发布或部署。下方旧阶段保留历史归属。
+v0.38.0 已完成交付：[PR245](https://github.com/TomyJans/MoeURL/pull/245) 最终候选 b2d19823c70a59d479bbc8d452f97c174c32bb1d 的真实审查／有效意见已闭环，[候选九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41340395109) 与合并 master07d4f6c3af23c4f50cd94021d2af13fe0a889c87 的[九 CI](https://github.com/TomyJans/MoeURL/actions/runs/41344911045) 均成功，完整日志分别核读至 EOF。标准 Task1–4、完整 41 条裁决报告与 whole-owned ZIP／解压全集核、准确 leaf 可恢复迁出完成；未发布或部署。下方旧阶段保留历史归属。
 
 v0.38.0 设计选择：小批量单事务创建＋永久轻量幂等回执，不循环旧单条事务，也不实现旧 CSV 恢复；当前账号→组授权在域名创建 shared 锁后重查，回执不存 URL，Down 有已用回执时安全失败。仅默认域名／direct，旧单条高级创建不改。Task1 已标准完成；前端未知结果冻结同 key／payload、仅手动重试，身份／权限轮次隔离晚到结果、不持久化网址，完整 2534 测试及四项 100%、types／lint／隔离 build 通过。Task2 已在 2b2ee2a 标准完成，Task3 已标准启动；手机提示已真实 RED→GREEN，clean bfb9828 的完整 144 项浏览器、八张原图实读和标准产品／精确镜像扫描通过，唯一终审、本地归档与远端交付仍待。见[设计](../specs/2026-11-01-v0.38.0-bulk-create-design.md)与[计划](v0.38.0-plan.md)。v0.37.0 已由 PR244 交付，旧叙述为历史。
 
@@ -312,7 +312,7 @@ v0.37.0 本地实现选择（整版交付待完成）：审计／访问精确时
 
 v0.35.0 设计决定采用独立 site.footer_links 单键／三 API／完整 CAS／五秒当前数据库双权限与账号→组→配置锁序、仅键名事务审计，00031 Down 保值与历史；仅本版局部严格 JSON／URL helper 与 Go／TS 同源语料，不扩旧 DTO 或通用 decoder。前端独立公共轮次／管理草稿／安全文本 nav，无依赖或权限新增；隔离当前 frozen 依赖门禁不使用旧 host 安装。后端和前端本地门禁与标准 Task1–2 已完成；真实浏览器、精确产品与完整交付仍待，见[设计](../specs/2026-10-30-v0.35.0-footer-links-design.md)、[计划](v0.35.0-plan.md)与[验收](v0.35.0-acceptance.md)。
 
-v0.34.0 已由 [PR #237](https://github.com/TomyJan/MoeURL/pull/237) 于 2026-10-29T21:10:29Z 合并为 fc88c0e8b9192174e62b225fdc3cb0b87a253451。最终候选 99ebef5 的 [PR CI](https://github.com/TomyJan/MoeURL/actions/runs/40949991695) 与该合并的 [master CI](https://github.com/TomyJan/MoeURL/actions/runs/40955501280) 各九项成功，真实审查覆盖最终候选、全部有效意见闭环；标准 Task1–4、完整最终归档与准确 owned leaf 可恢复清理完成，未正式发布。固定 iris／ocean／forest 三预设、独立 CAS 与仅键名审计保持既有主题模式、个人偏好和公开访问；任意颜色编辑仍未开放；本次维护不改依赖、权限或 schema。原失败、逐候选运行时和当时延期三项 Minor 见[验收](v0.34.0-acceptance.md)。当前[独立验证与文档维护](2026-10-30-site-accent-closeout-plan.md)不新增业务版本；补验 Task1 已标准完成，维护自己的终审及 PR／CI／合并仍待做。
+v0.34.0 已由 [PR #237](https://github.com/TomyJans/MoeURL/pull/237) 于 2026-10-29T21:10:29Z 合并为 fc88c0e8b9192174e62b225fdc3cb0b87a253451。最终候选 99ebef5 的 [PR CI](https://github.com/TomyJans/MoeURL/actions/runs/40949991695) 与该合并的 [master CI](https://github.com/TomyJans/MoeURL/actions/runs/40955501280) 各九项成功，真实审查覆盖最终候选、全部有效意见闭环；标准 Task1–4、完整最终归档与准确 owned leaf 可恢复清理完成，未正式发布。固定 iris／ocean／forest 三预设、独立 CAS 与仅键名审计保持既有主题模式、个人偏好和公开访问；任意颜色编辑仍未开放；本次维护不改依赖、权限或 schema。原失败、逐候选运行时和当时延期三项 Minor 见[验收](v0.34.0-acceptance.md)。当前[独立验证与文档维护](2026-10-30-site-accent-closeout-plan.md)不新增业务版本；补验 Task1 已标准完成，维护自己的终审及 PR／CI／合并仍待做。
 
 2026-10-29 最终状态：v0.33.1 已由 PR #232 合并为 `cf5d5a64`，候选 `91cf9d5` 与该合并的独立 CI 各九成功，真实最新审查／有效意见闭环、标准 Task1–3、最终归档和准确 leaf 可恢复清理完成，详见[v0.33.1 验收](v0.33.1-acceptance.md)。未正式发布。此次[文档维护](2026-10-29-delivery-status-plan.md)只同步已有交付事实，不改变技术栈、API、数据库、权限、测试或部署约定；下面各阶段“待做”描述保持其历史时间归属，不表示当前交付未完成。
 
@@ -328,7 +328,7 @@ v0.32.0 设计采用现有 qrcode 与共享对话框的本地固定外观目录�
 
 v0.31.0 已合并 `c6712051`：本地 Google／手动创建模板、明确应用与 dirty 替换确认，清旧凭据／域名，不放宽 verified-email，无新依赖或 schema。最终候选与合并各九 CI 成功、真实最终审查及标准 Task1–4／完整归档已完成；原阶段与未验收的外部互通见[验收](v0.31.0-acceptance.md)。
 
-v0.30.0 已通过 [PR #228](https://github.com/TomyJan/MoeURL/pull/228) 于 2026-10-28T13:21:25Z 合并为 `d582fba02772e62f2f3af2fe11e485728f5c0097`。最终候选 `f54567d` 的 [PR CI #40686801162](https://github.com/TomyJan/MoeURL/actions/runs/40686801162) 与该合并的 [master CI #40695791448](https://github.com/TomyJan/MoeURL/actions/runs/40695791448) 各九项成功，真实 CodeRabbit 覆盖最终候选、有效意见全部闭环；标准 Task1–4 与完整最终 SDD 归档核验已完成。未正式发布或部署。范围、逐候选验证、原失败及运行归属见[验收](v0.30.0-acceptance.md)；不将旧本地浏览器或产品制品重归属给合并提交，不扩自定义组、多组或 OIDC 映射。
+v0.30.0 已通过 [PR #228](https://github.com/TomyJans/MoeURL/pull/228) 于 2026-10-28T13:21:25Z 合并为 `d582fba02772e62f2f3af2fe11e485728f5c0097`。最终候选 `f54567d` 的 [PR CI #40686801162](https://github.com/TomyJans/MoeURL/actions/runs/40686801162) 与该合并的 [master CI #40695791448](https://github.com/TomyJans/MoeURL/actions/runs/40695791448) 各九项成功，真实 CodeRabbit 覆盖最终候选、有效意见全部闭环；标准 Task1–4 与完整最终 SDD 归档核验已完成。未正式发布或部署。范围、逐候选验证、原失败及运行归属见[验收](v0.30.0-acceptance.md)；不将旧本地浏览器或产品制品重归属给合并提交，不扩自定义组、多组或 OIDC 映射。
 
 v0.29.0 [域名默认模式设计](../specs/2026-10-28-v0.29.0-domain-default-redirect-mode-design.md)采用 domain 非空三值列／共享版本、独立严格配置 API 和本人有效投影，不扩旧严格 DTO，不改变旧创建省略模式。面板自动默认绑定本草稿／实际域名快照，明确手动优先，后台配置变化不无声改写草稿；配置与模式使用权限分离。已由 PR #227 合并为 8af05d60，最终 PR 与合并 CI 各九成功、真实最新审查闭环，尚未正式发布。唯一实现终审 C0／I2／M1、root 修复、逐候选制品及原失败见[验收](v0.29.0-acceptance.md)，无新依赖。
 

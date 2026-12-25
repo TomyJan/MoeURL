@@ -1,6 +1,6 @@
 # v0.23.0 批量短链标签整理
 
-状态：2026-10-26 已通过 [PR #218](https://github.com/TomyJan/MoeURL/pull/218) squash 合并为 `5f6702d92939dd1bfa9fb2afe30660965577d1f2`。最终 head `635b53ae449c4f66ee6b26759fac619cbfccb8cb` 的[目标 CI](https://github.com/TomyJan/MoeURL/actions/runs/40300323879)及实际合并提交的[主分支 CI](https://github.com/TomyJan/MoeURL/actions/runs/40306786126)各 9 项成功；CodeRabbit run `085626ca-8590-4cb0-a30f-ca091e80c641` 对最终 44 文件实际完整复审无有效意见，docstring 100%。后端、个人列表版本、前端及修复候选的历史证据按[验收](../implementation/v0.23.0-acceptance.md)保留原 SHA，尚未正式发布。
+状态：2026-10-26 已通过 [PR #218](https://github.com/TomyJans/MoeURL/pull/218) squash 合并为 `5f6702d92939dd1bfa9fb2afe30660965577d1f2`。最终 head `635b53ae449c4f66ee6b26759fac619cbfccb8cb` 的[目标 CI](https://github.com/TomyJans/MoeURL/actions/runs/40300323879)及实际合并提交的[主分支 CI](https://github.com/TomyJans/MoeURL/actions/runs/40306786126)各 9 项成功；CodeRabbit run `085626ca-8590-4cb0-a30f-ca091e80c641` 对最终 44 文件实际完整复审无有效意见，docstring 100%。后端、个人列表版本、前端及修复候选的历史证据按[验收](../implementation/v0.23.0-acceptance.md)保留原 SHA，尚未正式发布。
 
 ## 目标与盘点
 

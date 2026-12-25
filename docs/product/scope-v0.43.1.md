@@ -1,6 +1,6 @@
 # v0.43.1 备注版本边界
 
-状态：已通过 [PR255](https://github.com/TomyJan/MoeURL/pull/255) 完整交付，合并 master `10d317e`。候选与 master 各自九项 CI、真实最新审查和有效问题闭环、标准 Task1–3 及最终可恢复归档均完成；未发布或部署，见[验收](../implementation/v0.43.1-acceptance.md)。本维护轮补齐表格前空行，解决 R-M1；不改变原补丁协议。
+状态：已通过 [PR255](https://github.com/TomyJans/MoeURL/pull/255) 完整交付，合并 master `10d317e`。候选与 master 各自九项 CI、真实最新审查和有效问题闭环、标准 Task1–3 及最终可恢复归档均完成；未发布或部署，见[验收](../implementation/v0.43.1-acceptance.md)。本维护轮补齐表格前空行，解决 R-M1；不改变原补丁协议。
 
 ## 目标与盘点
 v0.43.0 已完整交付，唯一剩余 Minor M1 是后端接受超过纳秒精度的版本而前端拒绝。本次只读探针还确认前端接受 UTC 跨出 1–9999 年的本地合法时间。选择补丁版本先对齐备注两端契约，避免把已知边界问题带入新功能。

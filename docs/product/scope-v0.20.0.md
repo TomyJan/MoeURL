@@ -2,7 +2,7 @@
 
 ## 目标与状态
 
-已通过 [PR #214](https://github.com/TomyJan/MoeURL/pull/214) 合并为 `2d23dcfd`，补齐原管理后台规划中的「修改短链所属用户」，尚未正式发布。原基线为 `c08b67b2`；最终 PR 候选 `ba90f37e` 包含既有用户名兼容、移动端折行、依赖同步和 CI Docker 探测修复，其 [目标 CI](https://github.com/TomyJan/MoeURL/actions/runs/40031018213) 全部 9 项成功。各阶段本地结果、PR CI、主分支合并和生产验证分开记录于 [验收](../implementation/v0.20.0-acceptance.md)，不将 PR 结果冒充后续提交或正式发布结果。
+已通过 [PR #214](https://github.com/TomyJans/MoeURL/pull/214) 合并为 `2d23dcfd`，补齐原管理后台规划中的「修改短链所属用户」，尚未正式发布。原基线为 `c08b67b2`；最终 PR 候选 `ba90f37e` 包含既有用户名兼容、移动端折行、依赖同步和 CI Docker 探测修复，其 [目标 CI](https://github.com/TomyJans/MoeURL/actions/runs/40031018213) 全部 9 项成功。各阶段本地结果、PR CI、主分支合并和生产验证分开记录于 [验收](../implementation/v0.20.0-acceptance.md)，不将 PR 结果冒充后续提交或正式发布结果。
 
 ## 必须实现
 
