@@ -68,7 +68,7 @@ for (const width of [1280, 390]) {
         await groupCell.scrollIntoViewIfNeeded()
         // A collapsed table border may clip subpixel geometry, not the group text.
         await expect(groupCell).toBeInViewport({ ratio: 0.99 })
-        await expect(groupCell).toHaveText(groupTitles.user)
+        await expect(groupCell.getByTestId('console-user-groups').locator('.user-table__group-set').first().locator('span')).toHaveText(groupTitles.user)
         await page.locator('.user-table > .v-table__wrapper').evaluate(element => { element.scrollLeft = 0 })
       }
       await capture(page, info, 'batch-membership-selection-' + width)
@@ -114,7 +114,8 @@ for (const width of [1280, 390]) {
           await info.attach('batch-summary-clipping-' + width, { path, contentType: 'image/png' })
           throw error
         }
-        await expect(item).toContainText(width === 1280 ? 'User' : '普通用户')
+        // Built-in group names are server-managed content, not interface translations.
+        await expect(item.locator('span')).toHaveText(groupTitles.user)
       }
       await summary.evaluate(element => { element.scrollTop = 0 })
       await expect(dialog.getByRole('button', { name: saveName })).toBeInViewport({ ratio: 1 })
@@ -128,7 +129,7 @@ for (const width of [1280, 390]) {
       await expect(dialog).toHaveCount(0)
       await expect(selectAccount(page, alice.username)).toBeEnabled()
       await expect(selectAccount(page, alice.username)).not.toBeChecked()
-      await expect(page.getByTestId('console-user-row').filter({ hasText: alice.username }).locator('td').nth(2)).toHaveText(groupTitles.admin)
+      await expect(page.getByTestId('console-user-row').filter({ hasText: alice.username }).getByTestId('console-user-groups').locator('.user-table__group-set').first().locator('span')).toHaveText(groupTitles.admin)
       await capture(page, info, 'batch-membership-refreshed-' + width)
       for (const [index, member] of [alice, bob].entries()) {
         expect((await get<{ user: { group: string } }>(members[index]!.request, '/auth/me')).user.group).toBe('guest')

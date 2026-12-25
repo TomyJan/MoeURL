@@ -63,7 +63,7 @@ for (const width of [1280, 390]) {
 
       const before = await users(page.request)
       const aliceRow = page.getByTestId('console-user-row').filter({ hasText: alice.username })
-      await expect(aliceRow.locator('td').nth(2)).toHaveText(sourceName)
+      await expect(aliceRow.getByTestId('console-user-groups').locator('.user-table__group-set').first().locator('span')).toHaveText(sourceName)
       await selectAccount(page, alice.username).check()
       await selectAccount(page, bob.username).check()
       await page.getByRole('button', { name: openName }).click()
@@ -91,7 +91,7 @@ for (const width of [1280, 390]) {
       })
       expect(await successResponse.json()).toMatchObject({ code: 0, data: { changedCount: 2, unchangedCount: 0 } })
       await expect(dialog).toHaveCount(0)
-      await expect(aliceRow.locator('td').nth(2)).toHaveText(targetName)
+      await expect(aliceRow.getByTestId('console-user-groups').locator('.user-table__group-set').first().locator('span')).toHaveText(targetName)
       await expectNoHorizontalOverflow(page)
       await attachScreenshot(page, info, `custom-batch-success-${width}-${locale}`)
 
@@ -118,7 +118,7 @@ for (const width of [1280, 390]) {
       await expect(page.getByText(text.rejected)).toBeVisible()
       await expect(dialog).toHaveCount(0)
       expect(batchWrites).toHaveLength(2)
-      await expect(page.getByTestId('console-user-row').filter({ hasText: charlie.username }).locator('td').nth(2)).toHaveText(sourceName)
+      await expect(page.getByTestId('console-user-row').filter({ hasText: charlie.username }).getByTestId('console-user-groups').locator('.user-table__group-set').first().locator('span')).toHaveText(sourceName)
 
       // Refreshed directory no longer offers the deleted name; no stale target write is replayed.
       await selectAccount(page, charlie.username).check()

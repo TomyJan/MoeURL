@@ -82,9 +82,8 @@ async function append(page: Page, prefix: string, note: string, snapshot: Previe
   return body.data
 }
 /** Reads audit totals only from the exact disposable Compose database, never a daily database. */
-function auditState(ids: string[], requestId: string) {
-  const project = process.env.MOEURL_E2E_COMPOSE_PROJECT
-  if (!project || !/^moeurl-e2e-[a-z0-9_-]+$/.test(project) || [...ids, requestId].some(id => !/^[a-f0-9-]{36}$/.test(id))) throw new Error('Unsafe E2E database identity')
+function auditState(project: unknown, ids: string[], requestId: string) {
+  if (typeof project !== 'string' || !/^moeurl-e2e-[a-z0-9][a-z0-9_-]*$/.test(project) || [...ids, requestId].some(id => !/^[a-f0-9-]{36}$/.test(id))) throw new Error('Unsafe E2E database identity')
   const containers = execFileSync('docker', ['ps', '-q', '--filter', 'label=com.docker.compose.project=' + project, '--filter', 'label=com.docker.compose.service=postgres'], { encoding: 'utf8', timeout: 10_000 }).trim().split(/\s+/)
   if (containers.length !== 1 || !/^[a-f0-9]+$/.test(containers[0]!)) throw new Error('Expected one owned postgres')
   const sql = "select json_build_object('audits',(select count(*) from audit_log where resource_type='short_link' and resource_id in (" + ids.map(id => "'" + id + "'").join(',') + ") and changed_fields=array['note']),'receipts',(select count(*) from short_link_note_append_batch where request_id='" + requestId + "'))::text"
@@ -182,10 +181,10 @@ for (const scope of ['own', 'admin'] as const) for (const en of [false, true]) {
       await page.route(routePath, async route => {
         attempts++; const raw = route.request().postData()!, input = route.request().postDataJSON()
         if (attempts === 1) {
-          firstBody = raw; beforeAudit = auditState(ids, input.requestId)
+          firstBody = raw; beforeAudit = auditState(info.config.metadata.e2eComposeProjectName, ids, input.requestId)
           expect(input.note).toBe(term + '\nadded')
           const committed = await route.fetch(); expect(committed.status()).toBe(200); expect((await committed.json()).code).toBe(0)
-          committedAudit = auditState(ids, input.requestId); expect(committedAudit.audits - beforeAudit.audits).toBe(100); expect(committedAudit.receipts).toBe(1)
+          committedAudit = auditState(info.config.metadata.e2eComposeProjectName, ids, input.requestId); expect(committedAudit.audits - beforeAudit.audits).toBe(100); expect(committedAudit.receipts).toBe(1)
           await route.abort('failed')
         } else { expect(attempts).toBe(2); expect(raw).toBe(firstBody); await route.continue() }
       })
@@ -203,14 +202,14 @@ for (const scope of ['own', 'admin'] as const) for (const en of [false, true]) {
       await page.getByTestId('batch-note-append-retry').press('Enter')
       expect((await (await retried).json()).data).toEqual({ requestId: JSON.parse(firstBody).requestId, appendedCount: 100 })
       await expect(page.getByTestId('batch-note-append-dialog')).toHaveCount(0); expect(attempts).toBe(2)
-      expect(auditState(ids, JSON.parse(firstBody).requestId)).toEqual(committedAudit)
+      expect(auditState(info.config.metadata.e2eComposeProjectName, ids, JSON.parse(firstBody).requestId)).toEqual(committedAudit)
       for (const id of ids) expect((await success(manager.request, '/admin/short-link/note?id=' + id)).data).toEqual(committedNotes.get(id))
       await expect(page.getByTestId('console-link-row')).toHaveCount(0)
       await expect(page.getByRole('combobox', { name: en ? 'Note status' : '备注状态', exact: true })).toHaveValue(en ? 'Without note' : '无备注')
       expect(page.url()).not.toContain(term); expect(await page.evaluate(term => [...Object.values(localStorage), ...Object.values(sessionStorage)].some(value => String(value).includes(term)), term)).toBe(false)
       await page.unroute(routePath)
       const proof = info.outputPath('batch-append-proof.json')
-      await writeFile(proof, JSON.stringify({ browser: browser.version(), driverNode: process.version, scope, language, width, targets: 100, maximumFinalCodePoints: 1000, overflowBlocksWholeBatch: true, noteConflict: 200116, mainConflict: scope === 'own' ? 200104 : 200116, editABARetiresPreview: true, actualCommittedLostResponse: true, identicalBodyAndKeyRetry: true, attempts, auditsBefore: beforeAudit, auditsAfterCommit: committedAudit, auditsAfterRetry: auditState(ids, JSON.parse(firstBody).requestId), notesAndRevisionsUnchangedByReplay: 100, privateFilterExit: true }, null, 2))
+      await writeFile(proof, JSON.stringify({ browser: browser.version(), driverNode: process.version, scope, language, width, targets: 100, maximumFinalCodePoints: 1000, overflowBlocksWholeBatch: true, noteConflict: 200116, mainConflict: scope === 'own' ? 200104 : 200116, editABARetiresPreview: true, actualCommittedLostResponse: true, identicalBodyAndKeyRetry: true, attempts, auditsBefore: beforeAudit, auditsAfterCommit: committedAudit, auditsAfterRetry: auditState(info.config.metadata.e2eComposeProjectName, ids, JSON.parse(firstBody).requestId), notesAndRevisionsUnchangedByReplay: 100, privateFilterExit: true }, null, 2))
       await info.attach('batch-append-proof', { path: proof, contentType: 'application/json' })
     } catch (error) { failures.push(error) } finally {
       try { for (const link of (await success(manager.request, '/admin/short-link/list?q=' + keyword + '&page=1&pageSize=100')).data.items as ShortLink[]) links.set(link.id, link) } catch (error) { failures.push(error) }

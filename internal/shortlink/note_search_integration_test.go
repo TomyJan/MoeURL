@@ -135,7 +135,7 @@ func TestNoteSearchCurrentAuthorization(t *testing.T) {
 							_, err = pool.Exec(t.Context(), "update user_group set permissions='[]' where id=(select group_id from app_user where id=$1)", actor.ID)
 						case "moved":
 							id := uuid.NewString()
-						_, err = pool.Exec(t.Context(), `insert into user_group(id,key,name,permissions,builtin,created_at,updated_at) values($1,$2::text,'Restricted','[]',false,now(),now())`, id, id)
+							_, err = pool.Exec(t.Context(), `insert into user_group(id,key,name,permissions,builtin,created_at,updated_at) values($1,$2::text,'Restricted','[]',false,now(),now())`, id, id)
 							require.NoError(t, err)
 							_, err = pool.Exec(t.Context(), "update app_user set group_id=$2 where id=$1", actor.ID, id)
 						}
