@@ -12,7 +12,8 @@ import { componentStubs } from '@/test/component-stubs'
 import { createDeferred } from '@/test/deferred'
 import App from './App.vue'
 
-vi.mock('vuetify', () => ({ useTheme: () => ({ global: { name: { value: 'moeurlLight' } }, themes: { value: { moeurlLight: { colors: {}, variables: {} }, moeurlDark: { colors: {}, variables: {} } } } }) }))
+const themeRuntime = vi.hoisted(() => ({ name: { value: 'moeurlLight' } }))
+vi.mock('vuetify', () => ({ useTheme: () => ({ change: (name: string) => { themeRuntime.name.value = name }, global: { name: themeRuntime.name }, themes: { value: { moeurlLight: { colors: {}, variables: {} }, moeurlDark: { colors: {}, variables: {} } } } }) }))
 vi.mock('@/entities/auth/api', () => ({ me: vi.fn() }))
 vi.mock('@/entities/system/api', () => ({ getPublicConfig: vi.fn() }))
 vi.mock('@/entities/user/preferences', async (original) => ({ ...await original<typeof import('@/entities/user/preferences')>(), getAccountPreferences: vi.fn() }))

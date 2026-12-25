@@ -1,6 +1,6 @@
 # v0.59.1 二维码输入回归维护
 
-状态：已通过 [PR304](https://github.com/TomyJan/MoeURL/pull/304) 完整交付，master 为 `a371588c8c2a43ebeedab1e8d9b7a4064891e0c6`。最终 8ec43fb 完成真实 CodeRabbit 审查，正常合并及独立核验、两个标准任务、28 条裁决和九个文件的可恢复归档均已完成。文档措辞 CR-M1 在原 PR 明确延期，由下一增量整理；不倒填原版已修。产品版本保持 0.59.0。
+状态：已通过 [PR304](https://github.com/TomyJans/MoeURL/pull/304) 完整交付，master 为 `a371588c8c2a43ebeedab1e8d9b7a4064891e0c6`。最终 8ec43fb 完成真实 CodeRabbit 审查，正常合并及独立核验、两个标准任务、28 条裁决和九个文件的可恢复归档均已完成。文档措辞 CR-M1 在原 PR 明确延期，由下一增量整理；不倒填原版已修。产品版本保持 0.59.0。
 
 ## 范围选择
 

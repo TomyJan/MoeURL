@@ -9,7 +9,7 @@ import { useAppPreferences } from './useAppPreferences'
 import { createDeferred } from '@/test/deferred'
 
 const runtime = vi.hoisted(() => ({ theme: { value: 'moeurlLight' } }))
-vi.mock('vuetify', () => ({ useTheme: () => ({ global: { name: runtime.theme } }) }))
+vi.mock('vuetify', () => ({ useTheme: () => ({ change: (name: string) => { runtime.theme.value = name }, global: { name: runtime.theme } }) }))
 vi.mock('@/entities/user/preferences', async (original) => ({ ...await original<typeof import('@/entities/user/preferences')>(), getAccountPreferences: vi.fn() }))
 const clients: QueryClient[] = []
 const saved: AccountPreferences = { language: 'en', theme: 'dark', updatedAt: '2026-10-16T01:02:03Z' }

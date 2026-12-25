@@ -34,6 +34,7 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('vuetify', () => ({
   useTheme: () => ({
+    change: (name: string) => { state.themeName.value = name },
     global: {
       name: state.themeName,
     },

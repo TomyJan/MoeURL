@@ -18,6 +18,9 @@ const e2eDatabaseURL = `postgres://moeurl:${encodeURIComponent(e2ePostgresPasswo
 const baseURL = `http://127.0.0.1:${e2ePort}`
 const oidcEncryptionKey = randomBytes(32).toString('base64')
 const composeProjectName = resolveE2EComposeProjectName(process.env.MOEURL_E2E_COMPOSE_PROJECT, e2ePort)
+// Test workers inherit the runner environment, not webServer.env. Expose the same
+// isolated project identity so E2E-only database probes can verify their target.
+process.env.MOEURL_E2E_COMPOSE_PROJECT = composeProjectName
 const browserChannel = process.env.MOEURL_E2E_BROWSER_CHANNEL?.trim() || detectFallbackBrowserChannel()
 const skipDockerCompose = shouldSkipDockerCompose()
 const buildSource = loadBuildSource(resolve(process.cwd(), '..'))

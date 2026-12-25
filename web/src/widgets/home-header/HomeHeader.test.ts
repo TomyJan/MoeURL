@@ -17,6 +17,7 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('vuetify', () => ({
   useTheme: () => ({
+    change: vi.fn(),
     global: {
       name: { value: 'moeurlLight' },
     },

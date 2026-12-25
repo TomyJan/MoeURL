@@ -1,6 +1,6 @@
 # v0.37.0 精确记录时间与提示排版
 
-v0.37.0 已完整交付：[PR244](https://github.com/TomyJan/MoeURL/pull/244)最终候选 `65aa890` 合并为 `617c12cc`，候选与 master 各九 CI、真实审查、标准 Task1–4、36 条完整裁决、四项延期 Minor及最终 16 文件可恢复归档均完成。审计／访问两表可展开原始精确时间，手机时区提示留白已交付，不改变时间协议；未发布或部署。证据索引见[维护验收](../implementation/2026-11-03-capability-status-acceptance.md)。
+v0.37.0 已完整交付：[PR244](https://github.com/TomyJans/MoeURL/pull/244)最终候选 `65aa890` 合并为 `617c12cc`，候选与 master 各九 CI、真实审查、标准 Task1–4、36 条完整裁决、四项延期 Minor及最终 16 文件可恢复归档均完成。审计／访问两表可展开原始精确时间，手机时区提示留白已交付，不改变时间协议；未发布或部署。证据索引见[维护验收](../implementation/2026-11-03-capability-status-acceptance.md)。
 
 ## 历史阶段记录（原文保留）
 

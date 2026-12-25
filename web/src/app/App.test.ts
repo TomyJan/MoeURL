@@ -11,6 +11,7 @@ import { getPublicConfig } from '@/entities/system/api'
 const state = vi.hoisted(() => ({
   routePath: { value: '/' },
   themeName: { value: 'moeurlLight' },
+  changeTheme: (name: string) => { state.themeName.value = name },
   themes: { value: {
     moeurlLight: { colors: { primary: '#5c4dde', 'on-primary': '#ffffff' }, variables: { 'app-hero-glow': 'rgba(92, 77, 222, 0.09)', 'app-ring': 'rgba(92, 77, 222, 0.38)' } },
     moeurlDark: { colors: { primary: '#b9adff', 'on-primary': '#272047' }, variables: { 'app-hero-glow': 'rgba(185, 173, 255, 0.07)', 'app-ring': 'rgba(185, 173, 255, 0.44)' } },
@@ -26,6 +27,7 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('vuetify', () => ({
   useTheme: () => ({
+    change: state.changeTheme,
     themes: state.themes,
     global: {
       name: state.themeName,

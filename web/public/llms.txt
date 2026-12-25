@@ -15,8 +15,8 @@ Base URL: https://zi5.cc/
 
 ## 项目文档
 
-- [源代码仓库](https://github.com/TomyJan/MoeURL): 项目源码、开发约定和发布记录。
-- [项目文档](https://github.com/TomyJan/MoeURL/tree/master/docs): 产品范围、技术决策和维护说明。
+- [源代码仓库](https://github.com/TomyJans/MoeURL): 项目源码、开发约定和发布记录。
+- [项目文档](https://github.com/TomyJans/MoeURL/tree/master/docs): 产品范围、技术决策和维护说明。
 
 ## 内容边界
 

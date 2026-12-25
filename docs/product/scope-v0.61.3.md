@@ -2,7 +2,7 @@
 
 状态：两项补测和受影响本地验证完成，标准任务收尾、审查与交付仍待；产品保持 0.61.1。
 
-v0.61.2／[PR309](https://github.com/TomyJan/MoeURL/pull/309) 已完成本地验证、真实 CodeRabbit、正常合并独立核验、两个标准任务和完整可恢复归档。master 为 `d2346123a8eddcf8b667ed351a997ef77ec372a6`，22 条裁决及两项延期 Minor 保留在外置报告。本版不重做其门禁。
+v0.61.2／[PR309](https://github.com/TomyJans/MoeURL/pull/309) 已完成本地验证、真实 CodeRabbit、正常合并独立核验、两个标准任务和完整可恢复归档。master 为 `d2346123a8eddcf8b667ed351a997ef77ec372a6`，22 条裁决及两项延期 Minor 保留在外置报告。本版不重做其门禁。
 
 ## 范围
 

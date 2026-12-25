@@ -2,7 +2,7 @@
 
 ## 状态与目标
 
-已完整交付：[PR259](https://github.com/TomyJan/MoeURL/pull/259) 最终候选 `fedb65a3aeab2c867eec4b814a67af0f3acd8769` 已真实审查、有效问题闭环，守卫 squash 为 master `f3beb002ca88c7f2e4e2398ef22edf1cc9eae267`；候选与 master 各自九 CI、完整日志 EOF、标准 Task1–4、25 条裁决报告及可恢复归档完成，未发布或部署。后端四个只读 POST 与两页筛选／下载、完整 Go／业务 100%、Linux race／安全、SQLC 双生成及唯一终审两项真实 RED→GREEN 修复，保留各自原执行归属；3097 项前端四 100%、183 项本地完整浏览器／38 张原图及精确产品验证见[验收](../implementation/v0.46.0-acceptance.md)。
+已完整交付：[PR259](https://github.com/TomyJans/MoeURL/pull/259) 最终候选 `fedb65a3aeab2c867eec4b814a67af0f3acd8769` 已真实审查、有效问题闭环，守卫 squash 为 master `f3beb002ca88c7f2e4e2398ef22edf1cc9eae267`；候选与 master 各自九 CI、完整日志 EOF、标准 Task1–4、25 条裁决报告及可恢复归档完成，未发布或部署。后端四个只读 POST 与两页筛选／下载、完整 Go／业务 100%、Linux race／安全、SQLC 双生成及唯一终审两项真实 RED→GREEN 修复，保留各自原执行归属；3097 项前端四 100%、183 项本地完整浏览器／38 张原图及精确产品验证见[验收](../implementation/v0.46.0-acceptance.md)。
 
 基线为已交付 v0.45.0 的 master `51003145c76595a1011840af67cb1d51378ef9bc`。本人及全站列表新增独立备注关键词，与现有筛选取交集；旧关键词 q 继续只查原元数据。选择这个增量是为了查找已有内部备注，不扩展为全文搜索系统。
 

@@ -1,6 +1,6 @@
 # v0.33.1 首页文案反馈稳定性
 
-状态：已由 [PR #232](https://github.com/TomyJan/MoeURL/pull/232) 合并为 `cf5d5a647febf6d7c5ee306605432066ca5bd2e8`，最终候选 `91cf9d5` 的 [PR CI](https://github.com/TomyJan/MoeURL/actions/runs/40885738492) 与该合并的 [master CI](https://github.com/TomyJan/MoeURL/actions/runs/40892523382) 各九成功，真实最新 CodeRabbit 覆盖／有效意见闭环，标准 Task1–3 与完整最终归档、准确 leaf 可恢复清理完成。原两项行为 RED→GREEN、本地候选与产品、失败及旧选择 helper 改键盘的覆盖取舍保持[验收](../implementation/v0.33.1-acceptance.md)归属。基线 `811d6c57`；未正式发布、tag 或部署。
+状态：已由 [PR #232](https://github.com/TomyJans/MoeURL/pull/232) 合并为 `cf5d5a647febf6d7c5ee306605432066ca5bd2e8`，最终候选 `91cf9d5` 的 [PR CI](https://github.com/TomyJans/MoeURL/actions/runs/40885738492) 与该合并的 [master CI](https://github.com/TomyJans/MoeURL/actions/runs/40892523382) 各九成功，真实最新 CodeRabbit 覆盖／有效意见闭环，标准 Task1–3 与完整最终归档、准确 leaf 可恢复清理完成。原两项行为 RED→GREEN、本地候选与产品、失败及旧选择 helper 改键盘的覆盖取舍保持[验收](../implementation/v0.33.1-acceptance.md)归属。基线 `811d6c57`；未正式发布、tag 或部署。
 
 ## 版本选择
 

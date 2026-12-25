@@ -16,6 +16,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Bound simultaneous jsdom instances and real QR encoders on shared runners.
+    maxWorkers: 2,
     server: { deps: { inline: ['vuetify'] } },
     execArgv: ['--no-experimental-webstorage'],
     coverage: {

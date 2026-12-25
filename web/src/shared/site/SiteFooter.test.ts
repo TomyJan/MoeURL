@@ -32,7 +32,7 @@ describe('SiteFooter', () => {
     expect(screen.getByRole('contentinfo').textContent).toContain('Powered by MoeURL V')
     const versionLink = screen.getByRole('link', { name: /^V\d/ })
     expect(versionLink.textContent).not.toContain('Powered by MoeURL')
-    expect(versionLink.getAttribute('href')).toMatch(/^https:\/\/github\.com\/TomyJan\/MoeURL\/(?:commit|tree)\//)
+    expect(versionLink.getAttribute('href')).toMatch(/^https:\/\/github\.com\/TomyJans\/MoeURL\/(?:commit|tree)\//)
     expect(versionLink.getAttribute('target')).toBe('_blank')
     expect(document.querySelector('.site-footer strong')).toBeNull()
   })

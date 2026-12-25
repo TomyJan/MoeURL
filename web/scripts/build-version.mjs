@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
 
-const repositoryURL = 'https://github.com/TomyJan/MoeURL'
+const repositoryURL = 'https://github.com/TomyJans/MoeURL'
 const versionTagPattern = /^v(\d+\.\d+\.\d+)$/
 
 /** Produces immutable display text and a source link; unrelated tags use the commit baseline. */

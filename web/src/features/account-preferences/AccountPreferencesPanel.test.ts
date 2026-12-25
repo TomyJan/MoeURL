@@ -11,7 +11,7 @@ import { createDeferred } from '@/test/deferred'
 import AccountPreferencesPanel from './AccountPreferencesPanel.vue'
 import { messages } from '@/app/i18n'
 
-vi.mock('vuetify', () => ({ useTheme: () => ({ global: { name: { value: 'moeurlLight' } } }) }))
+vi.mock('vuetify', () => ({ useTheme: () => ({ change: vi.fn(), global: { name: { value: 'moeurlLight' } } }) }))
 vi.mock('vue-sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 vi.mock('@/entities/user/preferences', async (original) => ({ ...await original<typeof import('@/entities/user/preferences')>(), getAccountPreferences: vi.fn(), updateAccountPreferences: vi.fn() }))
 const clients: QueryClient[] = []

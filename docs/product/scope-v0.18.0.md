@@ -2,7 +2,7 @@
 
 ## 目标与状态
 
-在文档同步提交 `722b2ce0` 的基础上，`feat/v0.18.0-analytics-audit` 已实现管理员全站仪表盘、权限控制的匿名访问明细及关键业务变更审计。本地门禁与独立审查按任务记录，当前已通过 PR #208 合并为 `0f01a2e5`，尚未正式发布。文档基线 `722b2ce03ee79c05b55737e16eaab2d83c36372b` 的 [目标 CI](https://github.com/TomyJan/MoeURL/actions/runs/39775160522) 九项成功仅证明该基线，不能替代新功能候选；最新分阶段证据见 [验收](../implementation/v0.18.0-acceptance.md)。
+在文档同步提交 `722b2ce0` 的基础上，`feat/v0.18.0-analytics-audit` 已实现管理员全站仪表盘、权限控制的匿名访问明细及关键业务变更审计。本地门禁与独立审查按任务记录，当前已通过 PR #208 合并为 `0f01a2e5`，尚未正式发布。文档基线 `722b2ce03ee79c05b55737e16eaab2d83c36372b` 的 [目标 CI](https://github.com/TomyJans/MoeURL/actions/runs/39775160522) 九项成功仅证明该基线，不能替代新功能候选；最新分阶段证据见 [验收](../implementation/v0.18.0-acceptance.md)。
 
 ## 必须实现
 

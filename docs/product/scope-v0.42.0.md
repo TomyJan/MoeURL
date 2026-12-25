@@ -1,6 +1,6 @@
 # v0.42.0 全站标签查找范围
 
-状态：已由 [PR253](https://github.com/TomyJan/MoeURL/pull/253)完整交付。候选2eab6cd真实审查、有效意见闭环，候选与合并master a680b224各自九CI成功，完整raw已核至EOF；标准Task1–4、25条完整裁决和最终whole-owned可恢复归档完成，无延期Minor。未发布或部署，详见[验收](../implementation/v0.42.0-acceptance.md)。基线master312ac6、原执行872e及各运行时保持实际证据归属，下方盘点是设计时现状。
+状态：已由 [PR253](https://github.com/TomyJans/MoeURL/pull/253)完整交付。候选2eab6cd真实审查、有效意见闭环，候选与合并master a680b224各自九CI成功，完整raw已核至EOF；标准Task1–4、25条完整裁决和最终whole-owned可恢复归档完成，无延期Minor。未发布或部署，详见[验收](../implementation/v0.42.0-acceptance.md)。基线master312ac6、原执行872e及各运行时保持实际证据归属，下方盘点是设计时现状。
 
 ## 目标与盘点
 

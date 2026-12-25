@@ -14,7 +14,7 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# Model-training crawlers; the current public policy allows them.
+# Model-training crawlers and generative AI training/grounding controls; current policy allows them.
 User-agent: GPTBot
 Allow: /
 User-agent: ClaudeBot

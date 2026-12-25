@@ -19,6 +19,7 @@ import (
 	"github.com/TomyJan/MoeURL/internal/user"
 	"github.com/TomyJan/MoeURL/internal/usergroup"
 	"github.com/go-chi/chi/v5"
+	chiMiddleware "github.com/go-chi/chi/v5/middleware"
 )
 
 type Dependencies struct {
@@ -115,6 +116,16 @@ func NewRouter(deps ...Dependencies) nethttp.Handler {
 	router.Use(middleware.SecurityHeaders)
 	router.Use(middleware.RequestLogger(logger))
 	router.Use(middleware.BodyLimit)
+	router.Use(chiMiddleware.Compress(5,
+		"application/json",
+		"application/javascript",
+		"application/manifest+json",
+		"text/css",
+		"text/html",
+		"text/javascript",
+		"text/plain",
+		"image/svg+xml",
+	))
 	var redirectHandler *shortlink.RedirectHandler
 	if dependency.Redirect != nil {
 		redirectHandler = shortlink.NewRedirectHandlerWithAnalyticsAndSecurity(dependency.Redirect, dependency.RedirectRecorder, dependency.AnalyticsCountryHeader, dependency.SecureCookies, logger)
@@ -523,10 +534,13 @@ func NewRouter(deps ...Dependencies) nethttp.Handler {
 // registerStaticRoutes serves the web application assets and client routes.
 func registerStaticRoutes(router chi.Router, staticDir string) {
 	fileServer := nethttp.FileServer(nethttp.Dir(staticDir))
-	router.Handle("/assets/*", fileServer)
+	router.Handle("/assets/*", cacheImmutableAssets(fileServer))
 	router.Handle("/icons/*", fileServer)
 	router.Get("/manifest.webmanifest", serveStaticFile(staticDir, "manifest.webmanifest"))
 	router.Get("/sw.js", serveStaticFile(staticDir, "sw.js"))
+	router.Get("/robots.txt", serveStaticFileWithContentType(staticDir, "robots.txt", "text/plain; charset=utf-8"))
+	router.Get("/sitemap.xml", serveStaticFileWithContentType(staticDir, "sitemap.xml", "application/xml; charset=utf-8"))
+	router.Get("/llms.txt", serveStaticFileWithContentType(staticDir, "llms.txt", "text/plain; charset=utf-8"))
 	for _, path := range []string{
 		"/",
 		"/setup",
@@ -546,14 +560,44 @@ func registerStaticRoutes(router chi.Router, staticDir string) {
 		"/admin/setting",
 		"/admin/user/new",
 	} {
-		router.Get(path, serveStaticFile(staticDir, "index.html"))
+		handler := serveStaticFile(staticDir, "index.html")
+		if path != "/" {
+			handler = serveNoIndexStaticFile(staticDir, "index.html")
+		}
+		router.Get(path, handler)
 	}
-	router.Get("/go/{slug}", serveStaticFile(staticDir, "index.html"))
+	router.Get("/go/{slug}", serveNoIndexStaticFile(staticDir, "index.html"))
+}
+
+// cacheImmutableAssets gives content-hashed build assets a long immutable cache lifetime.
+func cacheImmutableAssets(next nethttp.Handler) nethttp.Handler {
+	return nethttp.HandlerFunc(func(w nethttp.ResponseWriter, r *nethttp.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		next.ServeHTTP(w, r)
+	})
 }
 
 // serveStaticFile returns a handler for a file within the static directory.
 func serveStaticFile(staticDir string, name string) nethttp.HandlerFunc {
 	return func(w nethttp.ResponseWriter, r *nethttp.Request) {
+		nethttp.ServeFile(w, r, filepath.Join(staticDir, name))
+	}
+}
+
+// serveNoIndexStaticFile keeps client-side private and runtime-generated routes
+// readable while preventing them from becoming search index entries.
+func serveNoIndexStaticFile(staticDir string, name string) nethttp.HandlerFunc {
+	return func(w nethttp.ResponseWriter, r *nethttp.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex")
+		nethttp.ServeFile(w, r, filepath.Join(staticDir, name))
+	}
+}
+
+// serveStaticFileWithContentType pins discovery-resource media types independent
+// of OS MIME registries and prevents them from being mistaken for SPA documents.
+func serveStaticFileWithContentType(staticDir string, name string, contentType string) nethttp.HandlerFunc {
+	return func(w nethttp.ResponseWriter, r *nethttp.Request) {
+		w.Header().Set("Content-Type", contentType)
 		nethttp.ServeFile(w, r, filepath.Join(staticDir, name))
 	}
 }

@@ -12,12 +12,14 @@ function mockPreferenceRuntime(
     matches?: boolean
   },
   languagePreference: string | null = null,
+  hasActiveTheme = true,
 ) {
   vi.resetModules()
   let systemMatches = false
   const state = {
     locale: { value: 'zh-CN' },
     themeName: { value: 'moeurlLight' },
+    changeTheme: vi.fn((name: string) => { state.themeName.value = name }),
   }
 
   vi.doMock('vue-i18n', () => ({
@@ -26,11 +28,12 @@ function mockPreferenceRuntime(
     }),
   }))
   vi.doMock('vuetify', () => ({
-    useTheme: () => ({
+    useTheme: () => hasActiveTheme ? {
+      change: state.changeTheme,
       global: {
         name: state.themeName,
       },
-    }),
+    } : undefined,
   }))
   Object.defineProperty(window, 'localStorage', {
     configurable: true,
@@ -79,6 +82,7 @@ describe('useAppPreferences', () => {
     resetAccountPreferences()
     expect(state.locale.value).toBe('zh-CN')
     expect(state.themeName.value).toBe('moeurlLight')
+    expect(state.changeTheme).toHaveBeenCalled()
   })
   it('preserves per-field manual choices over late hydration but applies an explicit save', async () => {
     const state = mockPreferenceRuntime('light', vi.fn(() => ({ matches: false })), 'zh-CN')
@@ -135,6 +139,51 @@ describe('useAppPreferences', () => {
     expect(state.themeName.value).toBe('moeurlDark')
 
     listeners.forEach((listener) => listener({ matches: false }))
+
+    expect(state.themeName.value).toBe('moeurlLight')
+  })
+
+  it('renders active locale and theme through the shared preference state', async () => {
+    const listeners: Array<(event: { matches: boolean }) => void> = []
+    const state = mockPreferenceRuntime(
+      'system',
+      vi.fn(() => ({
+        addEventListener: (_event: 'change', listener: (event: { matches: boolean }) => void) => {
+          listeners.push(listener)
+        },
+        matches: false,
+      })),
+    )
+
+    const { useAppPreferences } = await import('./useAppPreferences')
+    const preferences = useAppPreferences()
+
+    preferences.setLanguage('en')
+    preferences.setTheme('system')
+    listeners[0]({ matches: true })
+
+    expect(state.locale.value).toBe('en')
+    expect(state.themeName.value).toBe('moeurlDark')
+  })
+
+  it('covers inactive preference targets and a system event without an active theme', async () => {
+    const listeners: Array<(event: { matches: boolean }) => void> = []
+    const state = mockPreferenceRuntime(
+      'system',
+      vi.fn(() => ({
+        addEventListener: (_event: 'change', listener: (event: { matches: boolean }) => void) => {
+          listeners.push(listener)
+        },
+        matches: false,
+      })),
+      null,
+      false,
+    )
+
+    const { resetAccountPreferences, useAppPreferences } = await import('./useAppPreferences')
+    resetAccountPreferences()
+    useAppPreferences()
+    listeners[0]({ matches: true })
 
     expect(state.themeName.value).toBe('moeurlLight')
   })

@@ -20,6 +20,8 @@ services:
       args:
         MOEURL_BUILD_COMMIT: ${MOEURL_BUILD_COMMIT:-}
         MOEURL_BUILD_TAG: ${MOEURL_BUILD_TAG:-}
+        MOEURL_PUBLIC_BASE_URL: ${MOEURL_PUBLIC_BASE_URL:-}
+        MOEURL_DISCOVERY_BASE_URL: ${MOEURL_DISCOVERY_BASE_URL:-}
     depends_on:
       postgres:
         condition: service_healthy

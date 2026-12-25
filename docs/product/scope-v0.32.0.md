@@ -1,6 +1,6 @@
 # v0.32.0 二维码外观预设范围
 
-状态：已通过 [PR #230](https://github.com/TomyJan/MoeURL/pull/230) 合并为 `99f877094119585c4cdd510bfb046f8ade56d47d`，最终候选 `28214ef` 与合并 master 各自九 CI 成功，真实最新审查及全部有效意见闭环，标准 Task1–4 和最终完整归档均完成。未正式发布。原单元、各候选浏览器／七图／精确产品保持[验收](../implementation/v0.32.0-acceptance.md)原执行身份；不以合并结果重标本地运行。
+状态：已通过 [PR #230](https://github.com/TomyJans/MoeURL/pull/230) 合并为 `99f877094119585c4cdd510bfb046f8ade56d47d`，最终候选 `28214ef` 与合并 master 各自九 CI 成功，真实最新审查及全部有效意见闭环，标准 Task1–4 和最终完整归档均完成。未正式发布。原单元、各候选浏览器／七图／精确产品保持[验收](../implementation/v0.32.0-acceptance.md)原执行身份；不以合并结果重标本地运行。
 
 ## 目标
 

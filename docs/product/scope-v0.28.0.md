@@ -2,7 +2,7 @@
 
 ## 目标与阶段
 
-本轮从 PR225 合并 `8c024b5035226285ea76571c8b6a50ceb2d19440` 起步，独立分支 `feat/v0.28.0-group-default-domain`。实现、本地完整门禁、一次 fresh builder check、唯一独立终审及集中修复已完成。最终 `028008114edda315cfaef0f2effbc0c6c127ae7c` 已通过 [PR #226](https://github.com/TomyJan/MoeURL/pull/226) 于 2026-10-27T21:21:01Z squash 合并为 `b1b1e4112ba92708becf59c875cff8bff109c3ec`，两 tree 均为 `da57ed346c5a43126509f3c78e305bda94defdaa`。精确 [PR CI #40575287235](https://github.com/TomyJan/MoeURL/actions/runs/40575287235) 与 [master CI #40586040807](https://github.com/TomyJan/MoeURL/actions/runs/40586040807) 各九成功，真实 CodeRabbit 覆盖最终且有效意见全部闭环；逐候选／原失败／制品归属见[验收](../implementation/v0.28.0-acceptance.md)。尚未正式发布。
+本轮从 PR225 合并 `8c024b5035226285ea76571c8b6a50ceb2d19440` 起步，独立分支 `feat/v0.28.0-group-default-domain`。实现、本地完整门禁、一次 fresh builder check、唯一独立终审及集中修复已完成。最终 `028008114edda315cfaef0f2effbc0c6c127ae7c` 已通过 [PR #226](https://github.com/TomyJans/MoeURL/pull/226) 于 2026-10-27T21:21:01Z squash 合并为 `b1b1e4112ba92708becf59c875cff8bff109c3ec`，两 tree 均为 `da57ed346c5a43126509f3c78e305bda94defdaa`。精确 [PR CI #40575287235](https://github.com/TomyJans/MoeURL/actions/runs/40575287235) 与 [master CI #40586040807](https://github.com/TomyJans/MoeURL/actions/runs/40586040807) 各九成功，真实 CodeRabbit 覆盖最终且有效意见全部闭环；逐候选／原失败／制品归属见[验收](../implementation/v0.28.0-acceptance.md)。尚未正式发布。
 
 补齐 roadmap 及 domains 规格中的组默认层：管理员为内置 user、admin 分别保存一个默认短链域名，作为没有有效个人偏好时的创建面板初始选择。所有选择仍受当前账号、主组权限、域名启用和授权交集约束。保持后端省略 domainId 仅表示提交时全局默认，不在本轮改变旧 API 客户端语义。
 

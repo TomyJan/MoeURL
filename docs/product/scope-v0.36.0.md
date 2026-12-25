@@ -1,6 +1,6 @@
 # v0.36.0 账号时区显示预设
 
-v0.36.0 已完整交付：[PR243](https://github.com/TomyJan/MoeURL/pull/243)最终候选 `2403a0d` 合并为 `5dc1c8aa`，候选与 master 各九 CI、真实审查、标准 Task1–4、37 条完整裁决及最终 16 文件可恢复归档均完成。仅为本人提供跟随设备或九个固定 IANA 时区的显示偏好，不改 UTC 统计、CSV、到期输入或公开访问；未发布或部署。证据索引见[维护验收](../implementation/2026-11-03-capability-status-acceptance.md)。
+v0.36.0 已完整交付：[PR243](https://github.com/TomyJans/MoeURL/pull/243)最终候选 `2403a0d` 合并为 `5dc1c8aa`，候选与 master 各九 CI、真实审查、标准 Task1–4、37 条完整裁决及最终 16 文件可恢复归档均完成。仅为本人提供跟随设备或九个固定 IANA 时区的显示偏好，不改 UTC 统计、CSV、到期输入或公开访问；未发布或部署。证据索引见[维护验收](../implementation/2026-11-03-capability-status-acceptance.md)。
 
 ## 历史阶段记录（原文保留）
 

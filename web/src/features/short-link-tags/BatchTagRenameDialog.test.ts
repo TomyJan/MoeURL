@@ -2,7 +2,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/vu
 import { defineComponent, getCurrentInstance, h, nextTick, type Component, type SetupContext } from 'vue'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { createI18n } from 'vue-i18n'
-import { vuetify } from '@/app/vuetify'
+import { createVuetify } from 'vuetify'
+import { VAlert, VBtn, VCard, VCardActions, VCardText, VCardTitle, VDialog, VProgressCircular, VTextField } from 'vuetify/components'
+import { moeurlDarkTheme, moeurlLightTheme } from '@/app/vuetify'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { messages } from '@/app/i18n'
 import { componentStubs } from '@/test/component-stubs'
@@ -13,6 +15,10 @@ import BatchTagRenameDialog from './BatchTagRenameDialog.vue'
 
 vi.mock('vue-sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 const clients: QueryClient[] = []
+const testVuetify = createVuetify({
+  components: { VAlert, VBtn, VCard, VCardActions, VCardText, VCardTitle, VDialog, VProgressCircular, VTextField },
+  theme: { defaultTheme: 'moeurlLight', themes: { moeurlLight: moeurlLightTheme, moeurlDark: moeurlDarkTheme } },
+})
 const actor = { id: '00000000-0000-0000-0000-000000000001', username: 'owner', nickname: '', group: 'user', permissions: ['short_link:read_own', 'short_link:update_own', 'short_link:set_metadata'] }
 const item = (index: number, old = 'old') => ({ id: `00000000-0000-0000-0000-${String(index + 20).padStart(12, '0')}`, expectedUpdatedAt: '2026-11-05T00:00:00Z', url: 'https://short.example/' + 'a'.repeat(160), tags: [old, 'other'] })
 /** Runs real translations and controls; hook overrides expose transition focus deterministically. */
@@ -32,7 +38,7 @@ function mount(locale = 'en', count = 1, stubs?: Record<string, Component>, fall
   const view = render(defineComponent({ setup() {
     state = useBatchTagRename('own', useShortLinkAccess('own'), () => {}, async () => true)
     return () => h(BatchTagRenameDialog, { state, fallbackFocus })
-  } }), { global: { mixins: [{ mounted: capture, updated: capture }], plugins: [[VueQueryPlugin, { queryClient: client }], createI18n({ legacy: false, locale, messages }), vuetify], stubs } })
+  } }), { global: { mixins: [{ mounted: capture, updated: capture }], plugins: [[VueQueryPlugin, { queryClient: client }], createI18n({ legacy: false, locale, messages }), testVuetify], stubs } })
   state.open(Array.from({ length: Math.max(1, count) }, (_, index) => item(index, count ? 'old' : 'absent')))
   return { ...view, state, client, fetcher, callbacks }
 }

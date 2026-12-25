@@ -1,6 +1,6 @@
 # v0.55.0：CSV 标题与标签导入
 
-状态：已通过 [PR292](https://github.com/TomyJan/MoeURL/pull/292) 完整交付，master `4b6f24bf7ff6d8b1f5d69f57b01871c76ece32b7`。标准 Task1–4、准确产品／257 项浏览器／52 张原图、唯一独立终审、最终 8d8e059 真实 CodeRabbit、正常合并独立核验、34 条裁决及 13 文件可恢复归档完成。M1 组合边界测试、M2 两处技术入口状态句原版明确延期，由 v0.55.1 接续，不回填原 PR 已修；不查或冒称 GitHub CI，未发布部署。
+状态：已通过 [PR292](https://github.com/TomyJans/MoeURL/pull/292) 完整交付，master `4b6f24bf7ff6d8b1f5d69f57b01871c76ece32b7`。标准 Task1–4、准确产品／257 项浏览器／52 张原图、唯一独立终审、最终 8d8e059 真实 CodeRabbit、正常合并独立核验、34 条裁决及 13 文件可恢复归档完成。M1 组合边界测试、M2 两处技术入口状态句原版明确延期，由 v0.55.1 接续，不回填原 PR 已修；不查或冒称 GitHub CI，未发布部署。
 
 ## 目标
 

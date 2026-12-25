@@ -2,7 +2,7 @@
 
 ## 目标与阶段
 
-本轮已通过 [PR #225](https://github.com/TomyJan/MoeURL/pull/225) 合并为 `8c024b5035226285ea76571c8b6a50ceb2d19440`；最终 `64751e5` 的 [PR CI](https://github.com/TomyJan/MoeURL/actions/runs/40486914108) 与合并 [master CI](https://github.com/TomyJan/MoeURL/actions/runs/40493457478) 各九SUCCESS，真实最终CodeRabbit覆盖最新且有效意见闭环，未正式发布。本地唯一终审及集中安全修复、后续真实审查修复均保留精确候选；原f25／6a46证据、d785制品、缓存隔离事故和SDD归档不能改称最终head结果，详见[验收](../implementation/v0.27.0-acceptance.md)。分支 `feat/v0.27.0-domain-order` 从 `60b36fec2d063785a8c97855d5a6d38a950c4ad3` 起步，最终分支保留。
+本轮已通过 [PR #225](https://github.com/TomyJans/MoeURL/pull/225) 合并为 `8c024b5035226285ea76571c8b6a50ceb2d19440`；最终 `64751e5` 的 [PR CI](https://github.com/TomyJans/MoeURL/actions/runs/40486914108) 与合并 [master CI](https://github.com/TomyJans/MoeURL/actions/runs/40493457478) 各九SUCCESS，真实最终CodeRabbit覆盖最新且有效意见闭环，未正式发布。本地唯一终审及集中安全修复、后续真实审查修复均保留精确候选；原f25／6a46证据、d785制品、缓存隔离事故和SDD归档不能改称最终head结果，详见[验收](../implementation/v0.27.0-acceptance.md)。分支 `feat/v0.27.0-domain-order` 从 `60b36fec2d063785a8c97855d5a6d38a950c4ad3` 起步，最终分支保留。
 
 补齐 roadmap 中的域名排序：管理员为短链域名设置排序值，用户只在自己已获授权的候选中看到稳定顺序，个人偏好和临时明确选择继续优先。当前全局默认固定排在候选首位；排序不改变服务器省略 `domainId` 的全局默认语义。
 

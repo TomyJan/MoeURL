@@ -2,7 +2,7 @@
 
 ## 阶段与基线
 
-Task1–4 标准切片及远端闭环已完成；[PR #227](https://github.com/TomyJan/MoeURL/pull/227) 于 2026-10-28T04:16:45Z 合并为 `8af05d60fb89769f7aaabf4da4906ed411fdad48`。最终 `4dfa4d43` 的 PR CI #40629796924 与合并 master CI #40631422772 各九成功，实际 CodeRabbit 覆盖最终且有效 open0。分支 feat/v0.29.0-domain-default-redirect-mode 从 b1b1e411 建立，保留未删；唯一实现终审 C0／I2／M1、root 集中修复、远端反馈和各候选制品／原失败分别见[验收](../implementation/v0.29.0-acceptance.md)。合并不等于正式发布。
+Task1–4 标准切片及远端闭环已完成；[PR #227](https://github.com/TomyJans/MoeURL/pull/227) 于 2026-10-28T04:16:45Z 合并为 `8af05d60fb89769f7aaabf4da4906ed411fdad48`。最终 `4dfa4d43` 的 PR CI #40629796924 与合并 master CI #40631422772 各九成功，实际 CodeRabbit 覆盖最终且有效 open0。分支 feat/v0.29.0-domain-default-redirect-mode 从 b1b1e411 建立，保留未删；唯一实现终审 C0／I2／M1、root 集中修复、远端反馈和各候选制品／原失败分别见[验收](../implementation/v0.29.0-acceptance.md)。合并不等于正式发布。
 
 本轮依据 roadmap 的「域名与默认策略」、domains 和 admin 规格补齐每域名默认跳转方式。root 依长期自主设计授权决定常规细节；不声称用户逐项批准本文件的具体方案。一次 fresh builder check 与完整实现计划后由 root 原生实现；一次独立最强实现终审、root 集中修复及实际远端审查闭环分别记录，不把作者验证冒独立复审。
 

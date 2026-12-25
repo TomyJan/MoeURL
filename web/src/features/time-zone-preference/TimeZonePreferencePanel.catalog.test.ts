@@ -2,8 +2,10 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/vu
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
+import { createVuetify } from 'vuetify'
+import { VAlert, VAutocomplete, VBtn, VProgressLinear } from 'vuetify/components'
 import { toast } from 'vue-sonner'
-import { vuetify } from '@/app/vuetify'
+import { moeurlDarkTheme, moeurlLightTheme } from '@/app/vuetify'
 import { createDeferred } from '@/test/deferred'
 import { revokeAccountIdentity } from '@/shared/preferences/useAccountPreferences'
 import TimeZonePreferencePanel from './TimeZonePreferencePanel.vue'
@@ -11,6 +13,10 @@ import TimeZonePreferencePanel from './TimeZonePreferencePanel.vue'
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string, values?: { zone?: string }) => values?.zone ? key + ': ' + values.zone : key, locale: { value: 'en' } }) }))
 const version = '2026-11-11T00:00:00.123456Z'
 const clients: QueryClient[] = []
+const testVuetify = createVuetify({
+  components: { VAlert, VAutocomplete, VBtn, VProgressLinear },
+  theme: { defaultTheme: 'moeurlLight', themes: { moeurlLight: moeurlLightTheme, moeurlDark: moeurlDarkTheme } },
+})
 interface Preference { timeZone: string | null; updatedAt: string | null }
 interface Options { initial?: Preference; save?: () => Promise<Response>; read?: () => Promise<Preference> }
 const ok = (preference: Preference) => new Response(JSON.stringify({ code: 0, message: '', data: { preference }, meta: {} }))
@@ -35,7 +41,7 @@ function mount(options: Options = {}) {
     }
     throw new Error('Unexpected request ' + url)
   }))
-  const view = render(TimeZonePreferencePanel, { props: { userId: user.id, active: true }, global: { plugins: [vuetify, [VueQueryPlugin, { queryClient: client }]] } })
+  const view = render(TimeZonePreferencePanel, { props: { userId: user.id, active: true }, global: { plugins: [testVuetify, [VueQueryPlugin, { queryClient: client }]] } })
   return { ...view, client, bodies, options,
     async setUser(id: string) { user = { ...user, id }; client.setQueryData(['auth', 'me'], { user }); await view.rerender({ userId: id, active: true }) },
   }

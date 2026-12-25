@@ -1,6 +1,6 @@
 # v0.33.0 首页文案范围
 
-状态：已由 [PR #231](https://github.com/TomyJan/MoeURL/pull/231) 合并为 `811d6c57`，最终 `34a520b` 的 PR CI40852026042 与合并 master CI40858639758 各九成功，真实最新审查／有效意见闭环，标准 Task1–4、完整最终归档及准确 leaf 可恢复清理完成，未正式发布。唯一 fresh 终审 Important 已真实 RED→GREEN 修复；三个 Minor 在本版延期，后继 [v0.33.1](scope-v0.33.1.md) 独立修复。原99f877起点、各次dirty输入／失败／SQLC恢复和be7本地产品保持[验收](../implementation/v0.33.0-acceptance.md)归属，不冒合并提交实际本地执行。
+状态：已由 [PR #231](https://github.com/TomyJans/MoeURL/pull/231) 合并为 `811d6c57`，最终 `34a520b` 的 PR CI40852026042 与合并 master CI40858639758 各九成功，真实最新审查／有效意见闭环，标准 Task1–4、完整最终归档及准确 leaf 可恢复清理完成，未正式发布。唯一 fresh 终审 Important 已真实 RED→GREEN 修复；三个 Minor 在本版延期，后继 [v0.33.1](scope-v0.33.1.md) 独立修复。原99f877起点、各次dirty输入／失败／SQLC恢复和be7本地产品保持[验收](../implementation/v0.33.0-acceptance.md)归属，不冒合并提交实际本地执行。
 
 ## 目标
 

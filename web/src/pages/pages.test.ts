@@ -52,6 +52,7 @@ const state = vi.hoisted(() => ({
       current: { value: { colors: { primary: string; 'on-surface-variant': string; outline: string } } }
       name: { value: string }
     }
+    change: (name: string) => void
   },
   queryClient: {
     getQueryCache: vi.fn(),
@@ -444,6 +445,7 @@ describe('pages', () => {
         current: ref({ colors: { primary: '#315f8c', 'on-surface-variant': '#617184', outline: '#e1e7ee' } }),
         name: ref('moeurlLight'),
       },
+      change: (name: string) => { state.theme.global.name.value = name },
     }
     Object.defineProperty(window.navigator, 'clipboard', {
       configurable: true,

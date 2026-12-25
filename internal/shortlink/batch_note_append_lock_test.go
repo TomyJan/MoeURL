@@ -61,7 +61,7 @@ func TestBatchNoteAppendQueuedAuthorization(t *testing.T) {
 						}
 						if change == "moved" {
 							group := uuid.NewString()
-						_, err = tx.Exec(ctx, `insert into user_group(id,key,name,permissions,builtin,created_at,updated_at) values($1,$2::text,'Restricted','[]',false,now(),now())`, group, group)
+							_, err = tx.Exec(ctx, `insert into user_group(id,key,name,permissions,builtin,created_at,updated_at) values($1,$2::text,'Restricted','[]',false,now(),now())`, group, group)
 							require.NoError(t, err)
 							_, err = tx.Exec(ctx, `update app_user set group_id=$2 where id=$1`, actor.ID, group)
 						}

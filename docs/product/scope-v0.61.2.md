@@ -2,7 +2,7 @@
 
 状态：只读脚本、本地验证及标准 Task1 完成；Task2 独立审查、真实 CodeRabbit、合并及归档仍待。产品版本保持 0.61.1，不改运行时行为。
 
-前版 [PR308](https://github.com/TomyJan/MoeURL/pull/308) 已正常合并为 `0012441aff26519ec7f98bdbfff1c9708c3a3fc3`：最终候选真实 CodeRabbit、独立合并核验、两个标准任务及完整恢复归档完成。15 条裁决与三项延期 Minor 保留在该版外置报告；本维护不倒填历史。
+前版 [PR308](https://github.com/TomyJans/MoeURL/pull/308) 已正常合并为 `0012441aff26519ec7f98bdbfff1c9708c3a3fc3`：最终候选真实 CodeRabbit、独立合并核验、两个标准任务及完整恢复归档完成。15 条裁决与三项延期 Minor 保留在该版外置报告；本维护不倒填历史。
 
 ## 目标与边界
 

@@ -193,7 +193,7 @@ func TestNoteCurrentAuthorization(t *testing.T) {
 							}
 						case "moved":
 							group := uuid.NewString()
-					_, err = pool.Exec(t.Context(), `insert into user_group(id,key,name,permissions,builtin,created_at,updated_at) values($1,$2::text,'Restricted','[]',false,now(),now())`, group, group)
+							_, err = pool.Exec(t.Context(), `insert into user_group(id,key,name,permissions,builtin,created_at,updated_at) values($1,$2::text,'Restricted','[]',false,now(),now())`, group, group)
 							require.NoError(t, err)
 							_, err = pool.Exec(t.Context(), `update app_user set group_id=$2 where id=$1`, actor.ID, group)
 						}

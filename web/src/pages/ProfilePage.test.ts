@@ -64,6 +64,7 @@ vi.mock('vue-i18n', () => ({
 
 vi.mock('vuetify', () => ({
   useTheme: () => ({
+    change: vi.fn(),
     global: {
       current: ref({ colors: { primary: '#315f8c' } }),
       name: ref('moeurlLight'),

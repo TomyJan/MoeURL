@@ -12,11 +12,11 @@ v0.12.0 自定义短码与 v0.13.0 个人改密已分别通过 PR #185、#186 �
 
 [v0.17.0 短链批量管理](./docs/product/scope-v0.17.0.md)、[v0.18.0 全站统计、访问明细和操作审计](./docs/product/scope-v0.18.0.md) 与 [v0.19.0 用户组成员迁移](./docs/product/scope-v0.19.0.md) 已分别通过 PR #198、#208、#211 合并。此前 [v0.29.0](./docs/product/scope-v0.29.0.md) 由 PR #227 合并为 8af05d60，最终 PR CI #40629796924 与合并 master CI #40631422772 各九成功、真实审查闭环；当前已合并至 v0.34.0，交付证据见[本版验收](./docs/implementation/v0.34.0-acceptance.md)。各候选的本地门禁、目标 CI 和生产验收保持独立归属。
 
-v0.30.0 已通过 [PR #228](https://github.com/TomyJan/MoeURL/pull/228) 于 2026-10-28T13:21:25Z 合并为 `d582fba02772e62f2f3af2fe11e485728f5c0097`。最终候选 `f54567d` 的 [PR CI #40686801162](https://github.com/TomyJan/MoeURL/actions/runs/40686801162) 与该合并的 [master CI #40695791448](https://github.com/TomyJan/MoeURL/actions/runs/40695791448) 各九项成功，真实 CodeRabbit 覆盖最终候选、有效意见全部闭环；标准 Task1–4 与完整最终 SDD 归档核验已完成。未正式发布或部署。范围、逐候选验证、原失败及运行归属见[验收](./docs/implementation/v0.30.0-acceptance.md)；不将旧本地浏览器或产品制品重归属给合并提交，不扩自定义组、多组或 OIDC 映射。
+v0.30.0 已通过 [PR #228](https://github.com/TomyJans/MoeURL/pull/228) 于 2026-10-28T13:21:25Z 合并为 `d582fba02772e62f2f3af2fe11e485728f5c0097`。最终候选 `f54567d` 的 [PR CI #40686801162](https://github.com/TomyJans/MoeURL/actions/runs/40686801162) 与该合并的 [master CI #40695791448](https://github.com/TomyJans/MoeURL/actions/runs/40695791448) 各九项成功，真实 CodeRabbit 覆盖最终候选、有效意见全部闭环；标准 Task1–4 与完整最终 SDD 归档核验已完成。未正式发布或部署。范围、逐候选验证、原失败及运行归属见[验收](./docs/implementation/v0.30.0-acceptance.md)；不将旧本地浏览器或产品制品重归属给合并提交，不扩自定义组、多组或 OIDC 映射。
 
 ## 功能概览
 
-v0.31.0 已由 [PR #229](https://github.com/TomyJan/MoeURL/pull/229) 合并为 `c6712051`，最终候选 `e9c3025` 的 CI40741884841 与合并自身 CI40748005532 各九成功，真实最终 CodeRabbit 覆盖、有效意见闭环；标准 Task1–4 和最终完整 SDD 归档已完成。仅 Google／手动创建草稿，未正式发布或验收外部 Google 互通；原阶段、原失败及各候选制品保持验收记录中的执行归属。见[验收](./docs/implementation/v0.31.0-acceptance.md)。
+v0.31.0 已由 [PR #229](https://github.com/TomyJans/MoeURL/pull/229) 合并为 `c6712051`，最终候选 `e9c3025` 的 CI40741884841 与合并自身 CI40748005532 各九成功，真实最终 CodeRabbit 覆盖、有效意见闭环；标准 Task1–4 和最终完整 SDD 归档已完成。仅 Google／手动创建草稿，未正式发布或验收外部 Google 互通；原阶段、原失败及各候选制品保持验收记录中的执行归属。见[验收](./docs/implementation/v0.31.0-acceptance.md)。
 
 各项能力的版本边界与验证记录见 [文档中心](./docs/README.md)。
 
@@ -44,6 +44,10 @@ v0.31.0 已由 [PR #229](https://github.com/TomyJan/MoeURL/pull/229) 合并为 `
 - 关键业务写入与白名单操作审计同事务提交，管理员只读查询，审计在线保留 180 天。
 - Vue 3 + Vuetify 4 前端，支持主题、国际化和 PWA 基础能力。
 - 系统设置：站点名称、默认语言／主题、纯文本页脚及带登录入口保护的本地登录开关；Powered by 版本署名固定展示。
+
+### 搜索与机器可读入口
+
+构建会通过 `web/scripts/generate-discovery-files.mjs` 将根路径的 `robots.txt`、`sitemap.xml` 和 `llms.txt` 复制到最终 `web/dist`。默认正式 Origin 为 `https://zi5.cc/`；自托管构建可用独立的 `MOEURL_DISCOVERY_BASE_URL` 覆盖，未设置时才复用 `MOEURL_PUBLIC_BASE_URL`（本地回环 HTTP 仅用于开发验证）。sitemap 只列出稳定公开首页；登录、设置、控制台、管理页和运行时短链不作为索引入口。`robots.txt` 保留现有允许公开爬取的策略，并分别标注搜索、AI 搜索、训练和用户触发访问的用途；robots 不是访问控制。
 
 ## 技术栈
 

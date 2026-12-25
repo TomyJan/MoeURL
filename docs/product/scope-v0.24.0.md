@@ -1,6 +1,6 @@
 # v0.24.0 匿名访问记录 CSV 导出
 
-状态：2026-10-27 已通过 [PR #219](https://github.com/TomyJan/MoeURL/pull/219) squash 合并为 `5c3fee5ca2ff3c53f7b028ca87d9a99f41cd706e`。最终 head `769a9d97` 的[目标 CI](https://github.com/TomyJan/MoeURL/actions/runs/40374212790)与实际合并提交的[主分支 CI](https://github.com/TomyJan/MoeURL/actions/runs/40384305979)各 9 项成功；最终实际 CodeRabbit 增量复审无新增有效意见，详见[验收](../implementation/v0.24.0-acceptance.md)。功能已合并，尚未正式发布；原分支基线 `5f6702d9` 和逐候选本地证据保持原归属。
+状态：2026-10-27 已通过 [PR #219](https://github.com/TomyJans/MoeURL/pull/219) squash 合并为 `5c3fee5ca2ff3c53f7b028ca87d9a99f41cd706e`。最终 head `769a9d97` 的[目标 CI](https://github.com/TomyJans/MoeURL/actions/runs/40374212790)与实际合并提交的[主分支 CI](https://github.com/TomyJans/MoeURL/actions/runs/40384305979)各 9 项成功；最终实际 CodeRabbit 增量复审无新增有效意见，详见[验收](../implementation/v0.24.0-acceptance.md)。功能已合并，尚未正式发布；原分支基线 `5f6702d9` 和逐候选本地证据保持原归属。
 
 ## 目标与盘点
 

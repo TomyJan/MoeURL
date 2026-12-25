@@ -1,4 +1,4 @@
-FROM golang:1.27.4 AS web-build
+FROM golang:1.27.5 AS web-build
 ARG NODE_VERSION=26.5.1
 ARG TARGETARCH
 WORKDIR /workspace/web
@@ -23,11 +23,15 @@ COPY testdata/ /workspace/testdata/
 COPY internal/user/time_zone_catalog_v0600.json /workspace/internal/user/time_zone_catalog_v0600.json
 ARG MOEURL_BUILD_COMMIT
 ARG MOEURL_BUILD_TAG=
+ARG MOEURL_PUBLIC_BASE_URL
+ARG MOEURL_DISCOVERY_BASE_URL
 ENV MOEURL_BUILD_COMMIT=${MOEURL_BUILD_COMMIT}
 ENV MOEURL_BUILD_TAG=${MOEURL_BUILD_TAG}
+ENV MOEURL_PUBLIC_BASE_URL=${MOEURL_PUBLIC_BASE_URL}
+ENV MOEURL_DISCOVERY_BASE_URL=${MOEURL_DISCOVERY_BASE_URL}
 RUN pnpm build
 
-FROM golang:1.27.4 AS go-build
+FROM golang:1.27.5 AS go-build
 WORKDIR /workspace
 COPY go.mod go.sum ./
 RUN go mod download
@@ -38,7 +42,7 @@ RUN mkdir -p /tmp/goose-build \
     && cd /tmp/goose-build \
     && go mod init moeurl/goose-build \
     && go get github.com/pressly/goose/v3/cmd/goose@v3.28.0 \
-    && go get golang.org/x/net@v0.62.0 \
+    && go get golang.org/x/net@v0.64.0 \
     && go get github.com/klauspost/compress@v1.20.2 github.com/andybalholm/brotli@v1.2.7 \
     && CGO_ENABLED=0 go install github.com/pressly/goose/v3/cmd/goose \
     && rm -rf /tmp/goose-build
