@@ -47,62 +47,62 @@
         <v-alert v-else-if="svgError" type="error" variant="tonal">
           {{ t('shortLinkQr.svgGenerateFailed') }}
         </v-alert>
+        <v-card-actions class="short-link-qr-dialog__actions">
+          <v-menu ref="sizeMenu" v-model="sizeMenuOpen">
+            <template #activator="{ props: menuProps }">
+              <v-btn v-bind="menuProps" variant="text">{{ t('shortLinkQr.exportSize') }}: {{ selectedSize }} px</v-btn>
+            </template>
+            <v-list role="menu" :aria-label="t('shortLinkQr.exportSize')">
+              <v-list-item
+                v-for="width in qrExportSizes"
+                :key="width"
+                tag="button"
+                role="menuitemradio"
+                :aria-checked="selectedSize === width"
+                :active="selectedSize === width"
+                @click="selectSize(width)"
+              >
+                {{ width }} px
+              </v-list-item>
+            </v-list>
+          </v-menu>
+          <v-menu ref="quietZoneMenu" v-model="quietZoneMenuOpen">
+            <template #activator="{ props: menuProps }">
+              <v-btn v-bind="menuProps" variant="text">{{ t('shortLinkQr.quietZone') }}: {{ t(selectedQuietZone === 4 ? 'shortLinkQr.quietZones.standard' : 'shortLinkQr.quietZones.wide') }}</v-btn>
+            </template>
+            <v-list role="menu" :aria-label="t('shortLinkQr.quietZone')">
+              <v-list-item
+                v-for="zone in qrQuietZones"
+                :key="zone.key"
+                tag="button"
+                role="menuitemradio"
+                :aria-checked="selectedQuietZone === zone.key"
+                :active="selectedQuietZone === zone.key"
+                @click="selectQuietZone(zone.key)"
+              >
+                {{ t(zone.labelKey) }}
+              </v-list-item>
+            </v-list>
+          </v-menu>
+          <a
+            v-if="dataUrl"
+            class="short-link-qr-dialog__download"
+            :href="dataUrl"
+            :download="`moeurl-${slug}.png`"
+          >
+            {{ t('shortLinkQr.download') }}
+          </a>
+          <a
+            v-if="svgDataUrl"
+            class="short-link-qr-dialog__download"
+            :href="svgDataUrl"
+            :download="`moeurl-${slug}.svg`"
+          >
+            {{ t('shortLinkQr.downloadSvg') }}
+          </a>
+          <v-btn variant="text" @click="$emit('update:open', false)">{{ t('shortLinkQr.close') }}</v-btn>
+        </v-card-actions>
       </v-card-text>
-      <v-card-actions class="short-link-qr-dialog__actions">
-        <v-menu ref="sizeMenu" v-model="sizeMenuOpen">
-          <template #activator="{ props: menuProps }">
-            <v-btn v-bind="menuProps" variant="text">{{ t('shortLinkQr.exportSize') }}: {{ selectedSize }} px</v-btn>
-          </template>
-          <v-list role="menu" :aria-label="t('shortLinkQr.exportSize')">
-            <v-list-item
-              v-for="width in qrExportSizes"
-              :key="width"
-              tag="button"
-              role="menuitemradio"
-              :aria-checked="selectedSize === width"
-              :active="selectedSize === width"
-              @click="selectSize(width)"
-            >
-              {{ width }} px
-            </v-list-item>
-          </v-list>
-        </v-menu>
-        <v-menu ref="quietZoneMenu" v-model="quietZoneMenuOpen">
-          <template #activator="{ props: menuProps }">
-            <v-btn v-bind="menuProps" variant="text">{{ t('shortLinkQr.quietZone') }}: {{ t(selectedQuietZone === 4 ? 'shortLinkQr.quietZones.standard' : 'shortLinkQr.quietZones.wide') }}</v-btn>
-          </template>
-          <v-list role="menu" :aria-label="t('shortLinkQr.quietZone')">
-            <v-list-item
-              v-for="zone in qrQuietZones"
-              :key="zone.key"
-              tag="button"
-              role="menuitemradio"
-              :aria-checked="selectedQuietZone === zone.key"
-              :active="selectedQuietZone === zone.key"
-              @click="selectQuietZone(zone.key)"
-            >
-              {{ t(zone.labelKey) }}
-            </v-list-item>
-          </v-list>
-        </v-menu>
-        <a
-          v-if="dataUrl"
-          class="short-link-qr-dialog__download"
-          :href="dataUrl"
-          :download="`moeurl-${slug}.png`"
-        >
-          {{ t('shortLinkQr.download') }}
-        </a>
-        <a
-          v-if="svgDataUrl"
-          class="short-link-qr-dialog__download"
-          :href="svgDataUrl"
-          :download="`moeurl-${slug}.svg`"
-        >
-          {{ t('shortLinkQr.downloadSvg') }}
-        </a>
-        <v-btn variant="text" @click="$emit('update:open', false)">{{ t('shortLinkQr.close') }}</v-btn>
-      </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
@@ -256,6 +256,7 @@ watch(
 }
 
 .short-link-qr-dialog__body {
+  flex: 1 1 auto;
   display: grid;
   justify-items: center;
   gap: 8px;
@@ -318,10 +319,13 @@ watch(
 }
 
 .short-link-qr-dialog__actions {
+  justify-self: stretch;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 0 24px 16px;
 }
 

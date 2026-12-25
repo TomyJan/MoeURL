@@ -90,7 +90,7 @@ for (const language of ['zh-CN', 'en'] as const) {
         await expect(title).toBeInViewport({ ratio: 1 })
         await expectNoHorizontalOverflow(page)
         await page.screenshot({ path: info.outputPath(`wheel-${language}-${entry}-top.png`) })
-        await info.attach(`keyboard-${language}-${entry}-input-proof`, { body: JSON.stringify({ initial, names, keyboardViewport: { width: 375, height: 667 }, keyboardGeometry, wheelViewport: page.viewportSize(), naturalNotificationsRemaining: await page.locator('[data-sonner-toast]').count(), geometry, before, after: await card.evaluate(element => ({ top: element.scrollTop, height: element.clientHeight, content: element.scrollHeight })), wheel: { x, y, deltaY: -1200 }, noProgrammaticControlFocus: true, noProgrammaticScroll: true }), contentType: 'application/json' })
+        await info.attach(`keyboard-${language}-${entry}-input-proof`, { body: JSON.stringify({ initial, names, keyboardViewport: { width: 375, height: 667 }, keyboardGeometry, wheelViewport: page.viewportSize(), naturalNotificationsRemaining: await page.locator('[data-sonner-toast]').count(), geometry, before, after: await scrollBody.evaluate(element => ({ top: element.scrollTop, height: element.clientHeight, content: element.scrollHeight })), wheel: { x, y, deltaY: -1200 }, noProgrammaticControlFocus: true, noProgrammaticScroll: true }), contentType: 'application/json' })
         await dialog.getByRole('button', { name: text.close, exact: true }).click()
         await expect(dialog).toBeHidden()
       }

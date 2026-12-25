@@ -47,7 +47,9 @@ const targetWarning = computed(() => groupKey.value === 'admin'
     ? t('membership.demote')
     : t('membership.assignGroup', { group: options.value.find(option => option.value === groupKey.value)?.title ?? groupKey.value }))
 function sourceGroupName(key: string) {
-  return props.groups.find(group => group.key === key)?.name ?? (key === 'admin' ? t('membership.admin') : key === 'user' ? t('membership.user') : key)
+  if (key === 'admin') return t('membership.admin')
+  if (key === 'user') return t('membership.user')
+  return props.groups.find(group => group.key === key)?.name ?? key
 }
 watch(groupKey, () => { confirmed.value = false }, { flush: 'sync' })
 
