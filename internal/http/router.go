@@ -583,6 +583,7 @@ func serveStaticFile(staticDir string, name string) nethttp.HandlerFunc {
 		nethttp.ServeFile(w, r, filepath.Join(staticDir, name))
 	}
 }
+
 // serveNoIndexStaticFile keeps client-side private and runtime-generated routes
 // readable while preventing them from becoming search index entries.
 func serveNoIndexStaticFile(staticDir string, name string) nethttp.HandlerFunc {

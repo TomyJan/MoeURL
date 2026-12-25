@@ -17,14 +17,14 @@ describe('build version metadata', () => {
   it('links an exact semantic version tag to that tag', () => {
     expect(resolveBuildMetadata({ packageVersion: '0.11.0', commit: 'a'.repeat(40), tag: 'v0.11.0' })).toEqual({
       label: 'V0.11.0',
-      url: 'https://github.com/TomyJan/MoeURL/tree/v0.11.0',
+      url: 'https://github.com/TomyJans/MoeURL/tree/v0.11.0',
     })
   })
 
   it('links an untagged commit version to the exact source commit', () => {
     expect(resolveBuildMetadata({ packageVersion: '0.11.0', commit: '1234567890abcdef'.repeat(2) + '12345678' })).toEqual({
       label: 'V0.11.0-1234567',
-      url: 'https://github.com/TomyJan/MoeURL/commit/1234567890abcdef1234567890abcdef12345678',
+      url: 'https://github.com/TomyJans/MoeURL/commit/1234567890abcdef1234567890abcdef12345678',
     })
   })
 
@@ -35,14 +35,14 @@ describe('build version metadata', () => {
 
     expect(loadBuildMetadata(repository, {}, '0.11.0')).toEqual({
       label: 'V0.11.0',
-      url: 'https://github.com/TomyJan/MoeURL/tree/v0.11.0',
+      url: 'https://github.com/TomyJans/MoeURL/tree/v0.11.0',
     })
     expect(() => resolveBuildMetadata({ packageVersion: '0.11.0', commit: '', tag: '' })).toThrow(/commit/i)
 
     git(repository, 'tag', '-d', 'v0.11.0')
     expect(loadBuildMetadata(repository, { MOEURL_BUILD_COMMIT: commit }, '0.11.0')).toEqual({
       label: `V0.11.0-${commit.slice(0, 7)}`,
-      url: `https://github.com/TomyJan/MoeURL/commit/${commit}`,
+      url: `https://github.com/TomyJans/MoeURL/commit/${commit}`,
     })
   }, 30_000)
 
@@ -52,12 +52,12 @@ describe('build version metadata', () => {
     git(repository, 'tag', 'latest')
     expect(loadBuildMetadata(repository, {})).toEqual({
       label: `V0.11.0-${commit.slice(0, 7)}`,
-      url: `https://github.com/TomyJan/MoeURL/commit/${commit}`,
+      url: `https://github.com/TomyJans/MoeURL/commit/${commit}`,
     })
     git(repository, 'tag', 'v0.11.0')
     git(repository, 'commit', '--allow-empty', '-m', 'next source commit')
     expect(loadBuildMetadata(repository, { MOEURL_BUILD_COMMIT: commit })).toEqual({
-      label: 'V0.11.0', url: 'https://github.com/TomyJan/MoeURL/tree/v0.11.0',
+      label: 'V0.11.0', url: 'https://github.com/TomyJans/MoeURL/tree/v0.11.0',
     })
   }, 30_000)
 
@@ -65,7 +65,7 @@ describe('build version metadata', () => {
     const directory = mkdtempSync(join(tmpdir(), 'moeurl-build-source-'))
     temporaryDirectories.push(directory)
     expect(loadBuildMetadata(directory, { MOEURL_BUILD_COMMIT: 'a'.repeat(40), MOEURL_BUILD_TAG: '' }, '0.11.0')).toEqual({
-      label: 'V0.11.0-aaaaaaa', url: `https://github.com/TomyJan/MoeURL/commit/${'a'.repeat(40)}`,
+      label: 'V0.11.0-aaaaaaa', url: `https://github.com/TomyJans/MoeURL/commit/${'a'.repeat(40)}`,
     })
     expect(() => loadBuildMetadata(directory, {}, '0.11.0')).toThrow(/commit/i)
   })

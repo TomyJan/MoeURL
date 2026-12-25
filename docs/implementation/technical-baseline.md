@@ -1,5 +1,11 @@
 # 技术基线
 
+## 前端检查与仓库迁移维护
+
+前端仍使用 `web/package.json` 声明的 Node.js 26.x 和 pnpm。Vitest 最多并行 2 个 worker，限制共享运行机同时创建的 jsdom 实例及真实二维码编码任务；`pnpm test` 和 `pnpm test:coverage` 共用该配置，覆盖率阈值仍为四项 100%，不额外放宽超时。
+
+当前源码仓库为 `https://github.com/TomyJans/MoeURL`，构建版本链接和 `llms.txt` 均指向该入口；保留既有 Go module 路径及历史验收链接。发现文件测试校验默认正式 Origin 下的三个已提交文件与生成器一致，提交前运行 `pnpm generate:discovery`。
+
 ## 公开发现文件基线（2026-12-02）
 
 `pnpm build` 先运行 `node scripts/generate-discovery-files.mjs`，将确定性生成的 `robots.txt`、`sitemap.xml`、`llms.txt` 放入 `web/public/`，再由 Vite 原样复制到 `web/dist`；Go `internal/http` 对三条根路径显式提供文本/XML Content-Type。正式 Origin 默认为 `https://zi5.cc/`，自托管可通过 build-arg `MOEURL_DISCOVERY_BASE_URL` 覆盖，本地回环 HTTP 只用于开发构建覆盖；该 build-arg 不进入运行容器。Go 静态路由不对未知 URL 做 SPA fallback，除首页外的客户端私有／运行时页面通过 `X-Robots-Tag: noindex` 保持可读但不作为索引入口。

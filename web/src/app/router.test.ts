@@ -44,6 +44,22 @@ describe('router', () => {
     )
   })
 
+  it('loads the top-level setup and not-found pages lazily', async () => {
+    const setupRoute = routes.find((route) => route.path === '/setup')
+    const notFoundRoute = routes.find((route) => route.path === '/:pathMatch(.*)*')
+
+    expect(typeof setupRoute?.component).toBe('function')
+    expect(typeof notFoundRoute?.component).toBe('function')
+
+    const [setupPage, notFoundPage] = await Promise.all([
+      (setupRoute?.component as () => Promise<{ default: unknown }>)(),
+      (notFoundRoute?.component as () => Promise<{ default: unknown }>)(),
+    ])
+
+    expect(setupPage.default).toBeTruthy()
+    expect(notFoundPage.default).toBeTruthy()
+  })
+
   it('marks admin routes as admin-only', () => {
     const consoleRoute = routes.find((route) => route.children)
     const adminRoutes = consoleRoute?.children?.filter((route) => route.path.startsWith('/admin/')) ?? []

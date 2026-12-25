@@ -1,5 +1,9 @@
 # 技术选型决策
 
+## 前端检查资源边界
+
+Vitest 将 worker 上限固定为 2，保持测试隔离和真实二维码编码断言，避免大量 jsdom 实例并发争用共享运行机资源。默认测试与覆盖率命令使用同一配置，不通过提高等待时间或降低覆盖率阈值绕过失败。公开发现文件继续使用既有生成器，并以回归测试防止已提交产物漂移；仓库迁移仅更新远端和用户可见源码链接，不扩大为 Go module 重命名。
+
 ## 公开发现文件与索引边界（2026-12-02）
 
 沿用 Vite `public/` 原文件名复制能力和 Go 静态路由，构建前由 `web/scripts/generate-discovery-files.mjs` 确定性生成 `/robots.txt`、`/sitemap.xml` 与 `/llms.txt`；不新增运行依赖或请求链。正式 Origin 默认为 `https://zi5.cc/`，自托管构建可用独立 `MOEURL_DISCOVERY_BASE_URL` 覆盖，未设置时才复用 `MOEURL_PUBLIC_BASE_URL`，避免改变 OIDC 运行时成对配置语义。首页 canonical 与三份文件使用同一 Origin。sitemap 仅收录首页，私有客户端路由和运行时短链由 `X-Robots-Tag: noindex` 或索引边界排除；未知路径继续返回 404，不回退到 SPA HTML。

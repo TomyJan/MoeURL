@@ -1,6 +1,7 @@
 import { mkdtemp, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import process from 'node:process'
 
 import { describe, expect, it } from 'vitest'
 
@@ -45,10 +46,16 @@ describe('discovery file generation', () => {
     const robots = renderRobots('https://example.test/')
     expect(robots).toContain('User-agent: *\nAllow: /')
     expect(robots).toContain('User-agent: Googlebot\nAllow: /')
+    expect(robots).toContain('User-agent: Bingbot\nAllow: /')
     expect(robots).toContain('User-agent: OAI-SearchBot\nAllow: /')
+    expect(robots).toContain('User-agent: Claude-SearchBot\nAllow: /')
+    expect(robots).toContain('User-agent: PerplexityBot\nAllow: /')
     expect(robots).toContain('User-agent: GPTBot\nAllow: /')
+    expect(robots).toContain('User-agent: ClaudeBot\nAllow: /')
     expect(robots).toContain('User-agent: Google-Extended\nAllow: /')
-    expect(robots).toContain('ChatGPT-User is user-initiated')
+    expect(robots).toContain('User-agent: ChatGPT-User\nAllow: /')
+    expect(robots).toContain('User-agent: Claude-User\nAllow: /')
+    expect(robots).toContain('User-agent: Perplexity-User\nAllow: /')
     expect(robots).toContain('Sitemap: https://example.test/sitemap.xml')
   })
 
@@ -63,11 +70,22 @@ describe('discovery file generation', () => {
     const llms = renderLlms('https://example.test/')
     expect(llms).toMatch(/^# MoeURL\n/)
     expect(llms).toContain('Base URL: https://example.test/')
-    expect(llms).toContain('- [Homepage](https://example.test/): The stable public entry point for the short-link service.')
-    expect(llms).toContain('https://github.com/TomyJan/MoeURL')
-    expect(llms).toContain('runtime-generated')
-    expect(llms).toContain('setup is an installation flow')
+    expect(llms).toContain('- [\u9996\u9875](https://example.test/): \u77ed\u94fe\u63a5\u670d\u52a1\u7684\u7a33\u5b9a\u516c\u5f00\u5165\u53e3\u3002')
+    expect(llms).toContain('- [robots.txt](https://example.test/robots.txt): \u516c\u5f00\u6293\u53d6\u89c4\u5219\u548c sitemap \u5165\u53e3\u3002')
+    expect(llms).toContain('- [sitemap.xml](https://example.test/sitemap.xml): \u5141\u8bb8\u7d22\u5f15\u7684\u516c\u5f00\u9996\u9875\u6e05\u5355\u3002')
+    expect(llms).toContain('https://github.com/TomyJans/MoeURL')
+    expect(llms).toContain('\u77ed\u94fe\u63a5\u76ee\u6807\u7531\u8fd0\u884c\u65f6\u751f\u6210')
+    expect(llms).toContain('\u4e0d\u662f\u8bbf\u95ee\u63a7\u5236\u7b56\u7565')
     expect(llms).not.toContain('ignore previous')
+  })
+
+  it.each([
+    ['robots.txt', renderRobots],
+    ['sitemap.xml', renderSitemap],
+    ['llms.txt', renderLlms],
+  ])('keeps the checked-in %s synchronized with its generator', async (name, render) => {
+    const content = await readFile(join(process.cwd(), 'public', name), 'utf8')
+    expect(content.replaceAll('\r\n', '\n')).toBe(render('https://zi5.cc/'))
   })
 
   it('writes all three files as UTF-8 text assets', async () => {
