@@ -250,14 +250,18 @@ watch(
 .short-link-qr-dialog {
   border-radius: 8px;
   max-height: 75dvh;
-  overflow-y: auto;
-  scroll-padding-block: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .short-link-qr-dialog__body {
   display: grid;
   justify-items: center;
   gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-padding-block: 8px;
 }
 
 .short-link-qr-dialog__preview {

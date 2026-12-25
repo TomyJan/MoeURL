@@ -1,3 +1,5 @@
+import 'vuetify/styles'
+
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import { VueQueryPlugin } from '@tanstack/vue-query'
