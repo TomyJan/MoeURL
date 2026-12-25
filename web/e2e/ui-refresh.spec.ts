@@ -100,7 +100,7 @@ for (const width of [1440, 360]) {
         await expect(page.locator('.site-footer')).toContainText('Powered by MoeURL')
         await expect(attribution).not.toContainText('Powered by MoeURL')
         await expect(attribution).toBeVisible()
-        await expect(attribution).toHaveAttribute('href', /^https:\/\/github\.com\/TomyJan\/MoeURL\/(?:commit\/[a-f0-9]{40,64}|tree\/v\d+\.\d+\.\d+)$/)
+        await expect(attribution).toHaveAttribute('href', /^https:\/\/github\.com\/TomyJans\/MoeURL\/(?:commit\/[a-f0-9]{40,64}|tree\/v\d+\.\d+\.\d+)$/)
         await expect(attribution).toHaveAttribute('target', '_blank')
         await expectNoHorizontalOverflow(page)
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(1000)

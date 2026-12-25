@@ -100,6 +100,12 @@ function selectFile(event: globalThis.Event, mode: 'standard' | 'mapped' = 'stan
 .bulk-create-item-title, .bulk-create-item-tags, .bulk-create-tag, .bulk-create-item-slug, .bulk-create-item-mode, .bulk-create-item-expiration, .bulk-create-item-limit, .bulk-create-item-countdown { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bulk-create-body code { user-select: text; }
 .bulk-create-actions { flex-wrap: wrap; }
+@media (max-width: 360px) {
+  .bulk-create-actions { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px; }
+  .bulk-create-actions :deep(.v-btn) { min-width: 0; max-width: 100%; padding-inline: 8px; }
+  .bulk-create-actions :deep(.v-btn__content) { white-space: normal; }
+  .bulk-create-actions :deep([data-testid="bulk-create-submit"]) { grid-column: 1 / -1; }
+}
 .bulk-create-file { display: grid; gap: 8px; min-width: 0; }
 .bulk-create-file input { min-width: 0; max-width: 100%; min-height: 44px; }
 </style>

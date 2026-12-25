@@ -360,12 +360,15 @@ async function expectQrDialogLayout(page: Page, dialog: Locator, image: Locator)
 /** Verifies the intermediate redirect page remains usable in the active viewport. */
 async function expectIntermediateLayout(page: Page) {
   await expectNoHorizontalOverflow(page)
-  const elements = [
-    page.locator('.redirect-page__target'),
-    page.locator('.redirect-page__countdown'),
-    page.locator('.redirect-page__actions'),
-  ]
-  const boxes = await Promise.all(elements.map((element) => element.boundingBox()))
+  const boxes = await page.evaluate(() => {
+    const selectors = ['.redirect-page__target', '.redirect-page__countdown', '.redirect-page__actions']
+    return selectors.map((selector) => {
+      const element = document.querySelector(selector)
+      if (!element) return null
+      const { y, height } = element.getBoundingClientRect()
+      return { y, height }
+    })
+  })
   expect(boxes.every(Boolean)).toBe(true)
   const [targetBox, countdownBox, actionsBox] = boxes
   if (!targetBox || !countdownBox || !actionsBox) {

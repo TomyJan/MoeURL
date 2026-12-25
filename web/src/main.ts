@@ -1,4 +1,6 @@
-import 'vuetify/styles'
+// Keep Vuetify's reset/base layout rules in the entry CSS. Component styles are
+// injected by vite-plugin-vuetify only for components that are actually used.
+import 'vuetify/lib/styles/core.css'
 
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
