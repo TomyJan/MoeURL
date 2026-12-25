@@ -249,6 +249,8 @@ watch(
 <style scoped>
 .short-link-qr-dialog {
   border-radius: 8px;
+  max-height: 75dvh;
+  overflow-y: auto;
   scroll-padding-block: 8px;
 }
 
